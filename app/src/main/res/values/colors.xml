@@ -1,0 +1,23 @@
+<resources>
+    <color name="stockify_primary">#183B4E</color>
+    <color name="stockify_secondary">#2C6975</color>
+    <color name="stockify_accent">#42B8A5</color>
+    <color name="stockify_background">#F4F7F8</color>
+    <color name="stockify_surface">#FFFFFF</color>
+    <color name="stockify_text">#1D303A</color>
+    <color name="stockify_text_secondary">#788991</color>
+    <color name="stockify_warning">#E9A23B</color>
+    <color name="stockify_danger">#D96868</color>
+    <color name="stockify_border">#E4EAED</color>
+    <!--  Nuevos  -->
+    <color name="stockify_text_muted">#5F7078</color>
+    <color name="stockify_accent_dark">#1F8F7E</color>
+    <color name="stockify_warning_dark">#B8741A</color>
+    <color name="stockify_on_accent">#0E2F2A</color>
+    <color name="stockify_accent_soft">#E0F5F1</color>
+    <color name="stockify_warning_soft">#FDF1DC</color>
+    <color name="stockify_primary_soft">#E3ECF0</color>
+    <color name="stockify_on_primary_muted">#CCFFFFFF</color>
+    <color name="stockify_glass">#33FFFFFF</color>
+    <color name="stockify_glass_soft">#17FFFFFF</color>
+</resources>
