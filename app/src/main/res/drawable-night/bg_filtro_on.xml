@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Noche: el filtro activo usa el secundario para destacar sobre el fondo oscuro -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/stockify_secondary"/>
+    <corners android:radius="50dp"/>
+</shape>

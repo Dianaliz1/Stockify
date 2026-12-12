@@ -28,6 +28,16 @@ public interface MovimientoDao {
             + "ORDER BY m.fecha DESC, m.id DESC")
     LiveData<List<MovimientoConProducto>> buscar(String tipo, String texto);
 
+    /** Lectura directa (no LiveData) para exportar; llamar fuera del hilo principal. */
+    @Query("SELECT m.id AS id, m.tipo AS tipo, m.cantidad AS cantidad, m.fecha AS fecha, "
+            + "p.nombre AS nombre_producto "
+            + "FROM movimientos m INNER JOIN productos p ON p.id = m.producto_id "
+            + "ORDER BY m.fecha DESC, m.id DESC")
+    List<MovimientoConProducto> listaParaExportar();
+
+    @Query("DELETE FROM movimientos")
+    void borrarTodos();
+
     /** Unidades movidas de un tipo desde una fecha (milisegundos). */
     @Query("SELECT IFNULL(SUM(cantidad), 0) FROM movimientos WHERE tipo = :tipo AND fecha >= :desde")
     LiveData<Integer> unidadesDesde(String tipo, long desde);

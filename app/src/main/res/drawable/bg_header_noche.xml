@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Encabezado del inicio: sin bloque de color, se funde con el fondo de la pantalla en ambos temas.
+     Solo destacan la tarjeta del monto (bg_valor_card) y el brillo turquesa (bg_glow). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/stockify_background"/>
+</shape>

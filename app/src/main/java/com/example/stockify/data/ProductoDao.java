@@ -50,6 +50,13 @@ public interface ProductoDao {
             + "FROM productos GROUP BY 1 ORDER BY valor DESC")
     LiveData<List<ValorCategoria>> valorPorCategoria();
 
+    /** Lectura directa (no LiveData) para exportar; llamar fuera del hilo principal. */
+    @Query("SELECT * FROM productos ORDER BY nombre")
+    List<Producto> listaParaExportar();
+
+    @Query("DELETE FROM productos")
+    void borrarTodos();
+
     @Query("UPDATE productos SET cantidad = cantidad + :delta WHERE id = :id")
     void ajustarCantidad(long id, int delta);
 }

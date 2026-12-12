@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Modo noche (propuesta C · Modo noche del lienzo de diseño).
+    Solo se redefinen los colores que cambian; el resto viene de values/colors.xml.
+-->
+<resources>
+    <color name="stockify_primary">#1B4457</color>
+    <color name="stockify_background">#0C1A23</color>
+    <color name="stockify_surface">#12262F</color>
+    <color name="stockify_text">#E8F0F3</color>
+    <color name="stockify_text_secondary">#8FA5AF</color>
+    <color name="stockify_text_muted">#8FA5AF</color>
+    <color name="stockify_border">#223A45</color>
+
+    <!-- Los tonos "dark" se usan como texto sobre la superficie: en noche van claros -->
+    <color name="stockify_accent_dark">#42B8A5</color>
+    <color name="stockify_warning_dark">#F0B455</color>
+    <color name="stockify_danger_dark">#E58A8A</color>
+
+    <color name="stockify_secondary_text">#7CC4CF</color>
+
+    <!-- Fondos suaves de íconos y etiquetas -->
+    <color name="stockify_accent_soft">#14393A</color>
+    <color name="stockify_warning_soft">#33291A</color>
+    <color name="stockify_primary_soft">#1B3A47</color>
+    <color name="stockify_danger_soft">#3A2224</color>
+</resources>

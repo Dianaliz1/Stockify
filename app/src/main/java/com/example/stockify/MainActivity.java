@@ -11,9 +11,22 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.stockify.data.Movimiento;
 
-import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
+
+    private TextView tvValor;
+    private double ultimoValor = 0.0;
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // La moneda pudo cambiar en Ajustes mientras esta pantalla seguía abierta.
+        if (tvValor != null) mostrarValor();
+    }
+
+    private void mostrarValor() {
+        tvValor.setText(Ajustes.dinero(this, ultimoValor, 0));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,8 +41,11 @@ public class MainActivity extends AppCompatActivity {
         TextView tvProductos = findViewById(R.id.tvTotalProductos);
         TextView tvBajoStock = findViewById(R.id.tvBajoStock);
 
-        vm.getValorInventario().observe(this, valor ->
-                tvValor.setText(String.format(Locale.US, "$%,.0f", valor == null ? 0.0 : valor)));
+        this.tvValor = tvValor;
+        vm.getValorInventario().observe(this, valor -> {
+            ultimoValor = valor == null ? 0.0 : valor;
+            mostrarValor();
+        });
         vm.getTotalProductos().observe(this, n ->
                 tvProductos.setText(String.valueOf(n == null ? 0 : n)));
         vm.getTotalBajoStock().observe(this, n ->

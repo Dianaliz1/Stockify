@@ -29,6 +29,7 @@ public class ReportesActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_reportes);
+        NavegacionHelper.iconosDeEstadoClaros(this);
 
         ReportesViewModel vm = new ViewModelProvider(this).get(ReportesViewModel.class);
 
@@ -99,7 +100,7 @@ public class ReportesActivity extends AppCompatActivity {
             ValorCategoria c = lista.get(i);
             String detalle = c.productos == 1 ? "1 producto" : c.productos + " productos";
             agregarFila(contenedor, c.categoria, detalle, dinero(c.valor),
-                    maximo > 0 ? (float) (c.valor / maximo) : 0f, R.color.stockify_secondary, i > 0);
+                    maximo > 0 ? (float) (c.valor / maximo) : 0f, R.color.stockify_secondary_text, i > 0);
         }
     }
 
@@ -149,7 +150,7 @@ public class ReportesActivity extends AppCompatActivity {
         v.setLayoutParams(lp);
     }
 
-    private static String dinero(Double valor) {
-        return String.format(Locale.US, "$%,.0f", valor == null ? 0.0 : valor);
+    private String dinero(Double valor) {
+        return Ajustes.dinero(this, valor == null ? 0.0 : valor, 0);
     }
 }

@@ -26,7 +26,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Inventario"
-                android:textColor="@color/stockify_surface"
+                android:textColor="@color/stockify_on_primary"
                 android:textSize="26sp"
                 android:textStyle="bold"/>
 
@@ -116,7 +116,7 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
                 android:paddingTop="4dp"
-                android:paddingBottom="110dp"
+                android:paddingBottom="140dp"
                 android:clipToPadding="false"/>
 
             <TextView

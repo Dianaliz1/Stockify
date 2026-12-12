@@ -87,6 +87,6 @@ public class MovimientosActivity extends AppCompatActivity {
 
     private void estilizarChip(TextView chip, boolean activo) {
         chip.setBackgroundResource(activo ? R.drawable.bg_filtro_on : R.drawable.bg_filtro_off);
-        chip.setTextColor(getColor(activo ? R.color.stockify_surface : R.color.stockify_text_muted));
+        chip.setTextColor(getColor(activo ? R.color.stockify_on_primary : R.color.stockify_text_muted));
     }
 }

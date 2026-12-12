@@ -19,8 +19,21 @@
     <color name="stockify_accent_soft">#E0F5F1</color>
     <color name="stockify_warning_soft">#FDF1DC</color>
     <color name="stockify_primary_soft">#E3ECF0</color>
+    <!-- Texto e íconos sobre el encabezado y fondos de color: siempre blanco, también en modo noche -->
+    <color name="stockify_on_primary">#FFFFFF</color>
+    <!-- Textos e íconos en tono secundario (en noche se aclara para leerse sobre fondo oscuro) -->
+    <color name="stockify_secondary_text">#2C6975</color>
+    <!-- Texto secundario sobre superficies oscuras fijas (tarjeta del valor), igual en ambos temas -->
+    <color name="stockify_on_dark_muted">#8FA5AF</color>
     <color name="stockify_on_primary_muted">#CCFFFFFF</color>
     <color name="stockify_glass">#33FFFFFF</color>
     <color name="stockify_glass_soft">#17FFFFFF</color>
     <color name="stockify_danger_dark">#B04545</color>
+    <color name="stockify_danger_soft">#FBE6E6</color>
+
+    <!-- Barra inferior: igual en tema claro y noche (estilo nocturno, propuesta C) -->
+    <color name="stockify_nav_bg">#12262F</color>
+    <color name="stockify_nav_border">#223A45</color>
+    <color name="stockify_nav_inactive">#8FA5AF</color>
+    <color name="stockify_nav_active">#42B8A5</color>
 </resources>

@@ -1,11 +1,15 @@
 package com.example.stockify.data;
 
 import android.app.Application;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 
 import androidx.lifecycle.LiveData;
 
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -22,6 +26,7 @@ public class InventarioRepository {
         void onResultado(T valor);
     }
 
+    private final Application app;
     private final AppDatabase db;
     private final ProductoDao productoDao;
     private final MovimientoDao movimientoDao;
@@ -29,6 +34,7 @@ public class InventarioRepository {
     private final Handler main = new Handler(Looper.getMainLooper());
 
     public InventarioRepository(Application app) {
+        this.app = app;
         db = AppDatabase.getInstance(app);
         productoDao = db.productoDao();
         movimientoDao = db.movimientoDao();
@@ -132,6 +138,39 @@ public class InventarioRepository {
                 main.post(resultado::onExito);
             } catch (RuntimeException e) {
                 main.post(() -> resultado.onError(e.getMessage()));
+            }
+        });
+    }
+
+    // ---------- Ajustes: exportar y borrar ----------
+
+    /** Escribe el inventario (o los movimientos) en CSV en el archivo que eligió la persona. */
+    public void exportarCsv(Uri destino, boolean movimientos, Resultado resultado) {
+        io.execute(() -> {
+            String csv = movimientos
+                    ? ExportadorCsv.movimientos(movimientoDao.listaParaExportar())
+                    : ExportadorCsv.productos(productoDao.listaParaExportar());
+            try (OutputStream out = app.getContentResolver().openOutputStream(destino, "wt")) {
+                if (out == null) throw new IOException("Sin acceso al archivo");
+                out.write(csv.getBytes(StandardCharsets.UTF_8));
+                main.post(resultado::onExito);
+            } catch (IOException | RuntimeException e) {
+                main.post(() -> resultado.onError("No se pudo guardar el archivo"));
+            }
+        });
+    }
+
+    /** Borra todos los productos y movimientos. No se puede deshacer. */
+    public void borrarTodo(Resultado resultado) {
+        io.execute(() -> {
+            try {
+                db.runInTransaction(() -> {
+                    movimientoDao.borrarTodos();
+                    productoDao.borrarTodos();
+                });
+                main.post(resultado::onExito);
+            } catch (RuntimeException e) {
+                main.post(() -> resultado.onError("No se pudieron borrar los datos"));
             }
         });
     }

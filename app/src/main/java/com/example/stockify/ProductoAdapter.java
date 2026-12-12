@@ -14,7 +14,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.stockify.data.Producto;
 
-import java.util.Locale;
 import java.util.Objects;
 
 public class ProductoAdapter extends ListAdapter<Producto, ProductoAdapter.VH> {
@@ -61,7 +60,7 @@ public class ProductoAdapter extends ListAdapter<Producto, ProductoAdapter.VH> {
                 ? "Sin categoría" : p.categoria;
 
         h.nombre.setText(p.nombre);
-        h.sub.setText(categoria + " · " + String.format(Locale.US, "$%,.2f", p.precio));
+        h.sub.setText(categoria + " · " + Ajustes.dinero(ctx, p.precio, 2));
         h.cantidad.setText(String.valueOf(p.cantidad));
         h.cantidad.setTextColor(ContextCompat.getColor(ctx,
                 bajo ? R.color.stockify_warning_dark : R.color.stockify_text));

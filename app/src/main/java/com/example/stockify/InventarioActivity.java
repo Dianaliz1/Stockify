@@ -16,6 +16,14 @@ import androidx.recyclerview.widget.RecyclerView;
 public class InventarioActivity extends AppCompatActivity {
 
     private TextView chipTodos, chipBajoStock;
+    private ProductoAdapter adapter;
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Vuelve a pintar los precios por si cambió la moneda en Ajustes.
+        if (adapter != null) adapter.notifyItemRangeChanged(0, adapter.getItemCount());
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,7 +40,7 @@ public class InventarioActivity extends AppCompatActivity {
         chipTodos = findViewById(R.id.chipTodos);
         chipBajoStock = findViewById(R.id.chipBajoStock);
 
-        ProductoAdapter adapter = new ProductoAdapter(producto -> {
+        adapter = new ProductoAdapter(producto -> {
             Intent i = new Intent(this, ProductoFormActivity.class);
             i.putExtra(ProductoFormActivity.EXTRA_PRODUCTO_ID, producto.id);
             startActivity(i);
@@ -77,6 +85,6 @@ public class InventarioActivity extends AppCompatActivity {
 
     private void estilizarChip(TextView chip, boolean activo) {
         chip.setBackgroundResource(activo ? R.drawable.bg_filtro_on : R.drawable.bg_filtro_off);
-        chip.setTextColor(getColor(activo ? R.color.stockify_surface : R.color.stockify_text_muted));
+        chip.setTextColor(getColor(activo ? R.color.stockify_on_primary : R.color.stockify_text_muted));
     }
 }
