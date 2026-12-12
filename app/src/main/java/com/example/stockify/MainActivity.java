@@ -47,7 +47,8 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnEntradaStock).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_ENTRADA));
         findViewById(R.id.btnSalidaStock).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_SALIDA));
         findViewById(R.id.btnReportes).setOnClickListener(v -> proximamente());
-        findViewById(R.id.btnVerTodoMovimientos).setOnClickListener(v -> proximamente());
+        findViewById(R.id.btnVerTodoMovimientos).setOnClickListener(v ->
+                startActivity(new Intent(this, MovimientosActivity.class)));
         findViewById(R.id.cardBajoStock).setOnClickListener(v ->
                 startActivity(new Intent(this, InventarioActivity.class)));
     }

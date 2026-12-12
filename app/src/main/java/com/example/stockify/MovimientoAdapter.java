@@ -17,9 +17,23 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.stockify.data.Movimiento;
 import com.example.stockify.data.MovimientoConProducto;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+
 public class MovimientoAdapter extends ListAdapter<MovimientoConProducto, MovimientoAdapter.VH> {
 
+    private static final SimpleDateFormat FORMATO_FECHA =
+            new SimpleDateFormat("d MMM yyyy, HH:mm", Locale.forLanguageTag("es"));
+
+    private final boolean mostrarFecha;
+
     public MovimientoAdapter() {
+        this(false);
+    }
+
+    /** mostrarFecha: agrega la fecha junto al nombre del producto (historial completo). */
+    public MovimientoAdapter(boolean mostrarFecha) {
         super(new DiffUtil.ItemCallback<MovimientoConProducto>() {
             @Override
             public boolean areItemsTheSame(@NonNull MovimientoConProducto a, @NonNull MovimientoConProducto b) {
@@ -28,10 +42,11 @@ public class MovimientoAdapter extends ListAdapter<MovimientoConProducto, Movimi
 
             @Override
             public boolean areContentsTheSame(@NonNull MovimientoConProducto a, @NonNull MovimientoConProducto b) {
-                return a.cantidad == b.cantidad && a.tipo.equals(b.tipo)
+                return a.cantidad == b.cantidad && a.fecha == b.fecha && a.tipo.equals(b.tipo)
                         && a.nombreProducto.equals(b.nombreProducto);
             }
         });
+        this.mostrarFecha = mostrarFecha;
     }
 
     @NonNull
@@ -57,7 +72,9 @@ public class MovimientoAdapter extends ListAdapter<MovimientoConProducto, Movimi
         h.icono.setImageTintList(ColorStateList.valueOf(color));
         h.icono.setBackgroundTintList(ColorStateList.valueOf(fondo));
         h.titulo.setText(entrada ? "Entrada de productos" : "Salida de productos");
-        h.subtitulo.setText(m.nombreProducto);
+        h.subtitulo.setText(mostrarFecha
+                ? m.nombreProducto + " · " + FORMATO_FECHA.format(new Date(m.fecha))
+                : m.nombreProducto);
         h.cantidad.setText((entrada ? "+" : "-") + m.cantidad);
         h.cantidad.setTextColor(color);
     }

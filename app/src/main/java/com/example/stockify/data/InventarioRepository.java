@@ -51,6 +51,11 @@ public class InventarioRepository {
         return movimientoDao.ultimos(limite);
     }
 
+    /** tipo: Movimiento.TIPO_ENTRADA, TIPO_SALIDA o "" para todos. */
+    public LiveData<List<MovimientoConProducto>> buscarMovimientos(String tipo, String texto) {
+        return movimientoDao.buscar(tipo, texto);
+    }
+
     /** Carga un producto una sola vez (por ejemplo, para editarlo). Devuelve null si no existe. */
     public void cargarProducto(long id, Lectura<Producto> lectura) {
         io.execute(() -> {

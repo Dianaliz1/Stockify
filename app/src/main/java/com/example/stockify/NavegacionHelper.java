@@ -30,7 +30,8 @@ public final class NavegacionHelper {
                 ir(a, MainActivity.class, itemActivoId == R.id.navInicio));
         a.findViewById(R.id.navInventario).setOnClickListener(v ->
                 ir(a, InventarioActivity.class, itemActivoId == R.id.navInventario));
-        a.findViewById(R.id.navMovimientos).setOnClickListener(v -> proximamente(a));
+        a.findViewById(R.id.navMovimientos).setOnClickListener(v ->
+                ir(a, MovimientosActivity.class, itemActivoId == R.id.navMovimientos));
         a.findViewById(R.id.navAjustes).setOnClickListener(v -> proximamente(a));
 
         a.findViewById(R.id.btnAgregarProducto).setOnClickListener(v ->
