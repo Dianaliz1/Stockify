@@ -1,12 +1,16 @@
 package com.example.stockify;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.stockify.data.Movimiento;
 
 import java.util.Locale;
 
@@ -39,6 +43,22 @@ public class MainActivity extends AppCompatActivity {
         rv.setAdapter(adapter);
         vm.getUltimosMovimientos().observe(this, adapter::submitList);
 
-        // Siguiente paso: btnEntradaStock, btnSalidaStock, btnReportes y btnVerTodoMovimientos.
+        // Botones de acción
+        findViewById(R.id.btnEntradaStock).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_ENTRADA));
+        findViewById(R.id.btnSalidaStock).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_SALIDA));
+        findViewById(R.id.btnReportes).setOnClickListener(v -> proximamente());
+        findViewById(R.id.btnVerTodoMovimientos).setOnClickListener(v -> proximamente());
+        findViewById(R.id.cardBajoStock).setOnClickListener(v ->
+                startActivity(new Intent(this, InventarioActivity.class)));
+    }
+
+    private void abrirMovimiento(String tipo) {
+        Intent i = new Intent(this, MovimientoFormActivity.class);
+        i.putExtra(MovimientoFormActivity.EXTRA_TIPO, tipo);
+        startActivity(i);
+    }
+
+    private void proximamente() {
+        Toast.makeText(this, "Próximamente", Toast.LENGTH_SHORT).show();
     }
 }
