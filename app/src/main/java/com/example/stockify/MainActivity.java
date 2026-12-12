@@ -3,7 +3,6 @@ package com.example.stockify;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -48,7 +47,8 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, ProductoFormActivity.class)));
         findViewById(R.id.btnEntradaStock).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_ENTRADA));
         findViewById(R.id.btnSalidaStock).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_SALIDA));
-        findViewById(R.id.btnReportes).setOnClickListener(v -> proximamente());
+        findViewById(R.id.btnReportes).setOnClickListener(v ->
+                startActivity(new Intent(this, ReportesActivity.class)));
         findViewById(R.id.btnVerTodoMovimientos).setOnClickListener(v ->
                 startActivity(new Intent(this, MovimientosActivity.class)));
         findViewById(R.id.cardBajoStock).setOnClickListener(v ->
@@ -59,9 +59,5 @@ public class MainActivity extends AppCompatActivity {
         Intent i = new Intent(this, MovimientoFormActivity.class);
         i.putExtra(MovimientoFormActivity.EXTRA_TIPO, tipo);
         startActivity(i);
-    }
-
-    private void proximamente() {
-        Toast.makeText(this, "Próximamente", Toast.LENGTH_SHORT).show();
     }
 }

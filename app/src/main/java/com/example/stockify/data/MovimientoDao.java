@@ -27,4 +27,17 @@ public interface MovimientoDao {
             + "AND p.nombre LIKE '%' || :texto || '%' "
             + "ORDER BY m.fecha DESC, m.id DESC")
     LiveData<List<MovimientoConProducto>> buscar(String tipo, String texto);
+
+    /** Unidades movidas de un tipo desde una fecha (milisegundos). */
+    @Query("SELECT IFNULL(SUM(cantidad), 0) FROM movimientos WHERE tipo = :tipo AND fecha >= :desde")
+    LiveData<Integer> unidadesDesde(String tipo, long desde);
+
+    @Query("SELECT p.nombre AS nombre, "
+            + "SUM(CASE WHEN m.tipo = 'ENTRADA' THEN m.cantidad ELSE 0 END) AS entradas, "
+            + "SUM(CASE WHEN m.tipo = 'SALIDA' THEN m.cantidad ELSE 0 END) AS salidas, "
+            + "SUM(m.cantidad) AS total "
+            + "FROM movimientos m INNER JOIN productos p ON p.id = m.producto_id "
+            + "WHERE m.fecha >= :desde "
+            + "GROUP BY m.producto_id ORDER BY total DESC LIMIT :limite")
+    LiveData<List<ProductoMovido>> masMovidosDesde(long desde, int limite);
 }

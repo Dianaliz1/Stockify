@@ -51,6 +51,17 @@ public class InventarioRepository {
         return movimientoDao.ultimos(limite);
     }
 
+    // ---------- Reportes ----------
+    public LiveData<List<ValorCategoria>> valorPorCategoria() { return productoDao.valorPorCategoria(); }
+
+    public LiveData<Integer> unidadesDesde(String tipo, long desde) {
+        return movimientoDao.unidadesDesde(tipo, desde);
+    }
+
+    public LiveData<List<ProductoMovido>> masMovidosDesde(long desde, int limite) {
+        return movimientoDao.masMovidosDesde(desde, limite);
+    }
+
     /** tipo: Movimiento.TIPO_ENTRADA, TIPO_SALIDA o "" para todos. */
     public LiveData<List<MovimientoConProducto>> buscarMovimientos(String tipo, String texto) {
         return movimientoDao.buscar(tipo, texto);

@@ -44,6 +44,12 @@ public interface ProductoDao {
     @Query("SELECT IFNULL(SUM(cantidad * precio), 0) FROM productos")
     LiveData<Double> valorInventario();
 
+    @Query("SELECT CASE WHEN categoria IS NULL OR TRIM(categoria) = '' THEN 'Sin categoría' "
+            + "ELSE categoria END AS categoria, "
+            + "IFNULL(SUM(cantidad * precio), 0) AS valor, COUNT(*) AS productos "
+            + "FROM productos GROUP BY 1 ORDER BY valor DESC")
+    LiveData<List<ValorCategoria>> valorPorCategoria();
+
     @Query("UPDATE productos SET cantidad = cantidad + :delta WHERE id = :id")
     void ajustarCantidad(long id, int delta);
 }
