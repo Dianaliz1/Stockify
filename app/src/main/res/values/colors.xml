@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="stockify_primary">#183B4E</color>
     <color name="stockify_secondary">#2C6975</color>
@@ -9,7 +10,8 @@
     <color name="stockify_warning">#E9A23B</color>
     <color name="stockify_danger">#D96868</color>
     <color name="stockify_border">#E4EAED</color>
-    <!--  Nuevos  -->
+
+    <!-- Nuevos -->
     <color name="stockify_text_muted">#5F7078</color>
     <color name="stockify_accent_dark">#1F8F7E</color>
     <color name="stockify_warning_dark">#B8741A</color>
@@ -20,4 +22,5 @@
     <color name="stockify_on_primary_muted">#CCFFFFFF</color>
     <color name="stockify_glass">#33FFFFFF</color>
     <color name="stockify_glass_soft">#17FFFFFF</color>
+    <color name="stockify_danger_dark">#B04545</color>
 </resources>

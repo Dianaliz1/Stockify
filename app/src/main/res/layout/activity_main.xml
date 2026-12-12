@@ -103,6 +103,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
+                            android:id="@+id/tvValorInventario"
                             android:text="$45,250"
                             android:textColor="@color/stockify_surface"
                             android:textSize="38sp"
@@ -152,7 +153,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="250"
+                        android:id="@+id/tvTotalProductos"
+                            android:text="250"
                         android:textColor="@color/stockify_text"
                         android:textSize="28sp"
                         android:textStyle="bold"/>
@@ -188,7 +190,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="12"
+                        android:id="@+id/tvBajoStock"
+                            android:text="12"
                         android:textColor="@color/stockify_warning_dark"
                         android:textSize="28sp"
                         android:textStyle="bold"/>
@@ -320,243 +323,19 @@
                 android:background="@drawable/bg_card"
                 android:elevation="3dp">
 
-                <LinearLayout
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvMovimientos"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_arrow_up"
-                        android:background="@drawable/bg_tile"
-                        android:backgroundTint="@color/stockify_accent_soft"
-                        android:tint="@color/stockify_accent_dark"
-                        android:contentDescription="@null"/>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="12dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Entrada de productos"
-                            android:textColor="@color/stockify_text"
-                            android:textSize="14sp"
-                            android:textStyle="bold"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Teclados mecánicos"
-                            android:textColor="@color/stockify_text_muted"
-                            android:textSize="12sp"/>
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="+25"
-                        android:textColor="@color/stockify_accent_dark"
-                        android:textSize="16sp"
-                        android:textStyle="bold"/>
-                </LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stockify_border"/>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_arrow_down"
-                        android:background="@drawable/bg_tile"
-                        android:backgroundTint="@color/stockify_warning_soft"
-                        android:tint="@color/stockify_warning_dark"
-                        android:contentDescription="@null"/>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="12dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Salida de productos"
-                            android:textColor="@color/stockify_text"
-                            android:textSize="14sp"
-                            android:textStyle="bold"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Mouse inalámbricos"
-                            android:textColor="@color/stockify_text_muted"
-                            android:textSize="12sp"/>
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="-8"
-                        android:textColor="@color/stockify_warning_dark"
-                        android:textSize="16sp"
-                        android:textStyle="bold"/>
-                </LinearLayout>
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stockify_border"/>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:paddingTop="12dp"
-                    android:paddingBottom="12dp">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_arrow_up"
-                        android:background="@drawable/bg_tile"
-                        android:backgroundTint="@color/stockify_accent_soft"
-                        android:tint="@color/stockify_accent_dark"
-                        android:contentDescription="@null"/>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="12dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Entrada de productos"
-                            android:textColor="@color/stockify_text"
-                            android:textSize="14sp"
-                            android:textStyle="bold"/>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Monitores de 24 pulgadas"
-                            android:textColor="@color/stockify_text_muted"
-                            android:textSize="12sp"/>
-                    </LinearLayout>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="+15"
-                        android:textColor="@color/stockify_accent_dark"
-                        android:textSize="16sp"
-                        android:textStyle="bold"/>
-                </LinearLayout>
+                    android:layout_height="wrap_content"/>
             </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
 
-    <!-- ====== BARRA INFERIOR + BOTÓN CENTRAL ====== -->
-    <LinearLayout
+    <include
+        layout="@layout/view_bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="76dp"
-        android:layout_gravity="bottom"
-        android:orientation="horizontal"
-        android:gravity="center"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
-        android:background="@drawable/bg_bottom_nav"
-        android:elevation="8dp">
-
-        <TextView
-            android:id="@+id/navInicio"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Inicio"
-            android:textColor="@color/stockify_accent_dark"
-            android:textSize="11sp"
-            android:drawableTop="@drawable/ic_home"
-            android:drawableTint="@color/stockify_accent_dark"
-            android:drawablePadding="2dp"
-            android:clickable="true"
-            android:focusable="true"/>
-        <TextView
-            android:id="@+id/navInventario"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Inventario"
-            android:textColor="@color/stockify_text_muted"
-            android:textSize="11sp"
-            android:drawableTop="@drawable/ic_grid"
-            android:drawableTint="@color/stockify_text_muted"
-            android:drawablePadding="2dp"
-            android:clickable="true"
-            android:focusable="true"/>
-        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
-        <TextView
-            android:id="@+id/navMovimientos"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Movimientos"
-            android:textColor="@color/stockify_text_muted"
-            android:textSize="11sp"
-            android:drawableTop="@drawable/ic_swap"
-            android:drawableTint="@color/stockify_text_muted"
-            android:drawablePadding="2dp"
-            android:clickable="true"
-            android:focusable="true"/>
-        <TextView
-            android:id="@+id/navAjustes"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="Ajustes"
-            android:textColor="@color/stockify_text_muted"
-            android:textSize="11sp"
-            android:drawableTop="@drawable/ic_sliders"
-            android:drawableTint="@color/stockify_text_muted"
-            android:drawablePadding="2dp"
-            android:clickable="true"
-            android:focusable="true"/>
-    </LinearLayout>
-
-    <ImageView
-        android:id="@+id/btnAgregarProducto"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="44dp"
-        android:padding="16dp"
-        android:src="@drawable/ic_plus"
-        android:background="@drawable/bg_fab"
-        android:elevation="12dp"
-        android:contentDescription="Agregar producto"
-        android:clickable="true"
-        android:focusable="true"/>
+        android:layout_height="100dp"
+        android:layout_gravity="bottom"/>
 
 </FrameLayout>

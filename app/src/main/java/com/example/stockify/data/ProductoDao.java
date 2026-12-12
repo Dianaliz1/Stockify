@@ -1,0 +1,49 @@
+package com.example.stockify.data;
+
+import androidx.lifecycle.LiveData;
+import androidx.room.Dao;
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.Query;
+import androidx.room.Update;
+
+import java.util.List;
+
+@Dao
+public interface ProductoDao {
+
+    @Insert
+    long insertar(Producto producto);
+
+    @Update
+    void actualizar(Producto producto);
+
+    @Delete
+    void eliminar(Producto producto);
+
+    @Query("SELECT * FROM productos ORDER BY nombre")
+    LiveData<List<Producto>> obtenerTodos();
+
+    /** Búsqueda por nombre o categoría; soloBajo = 1 muestra solo los que están en o bajo el mínimo. */
+    @Query("SELECT * FROM productos "
+            + "WHERE (nombre LIKE '%' || :texto || '%' OR categoria LIKE '%' || :texto || '%') "
+            + "AND (:soloBajo = 0 OR cantidad <= stock_minimo) "
+            + "ORDER BY nombre")
+    LiveData<List<Producto>> buscar(String texto, int soloBajo);
+
+    @Query("SELECT * FROM productos WHERE id = :id")
+    Producto obtenerPorId(long id);
+
+    // ---- Datos de la pantalla de inicio ----
+    @Query("SELECT COUNT(*) FROM productos")
+    LiveData<Integer> contarProductos();
+
+    @Query("SELECT COUNT(*) FROM productos WHERE cantidad <= stock_minimo")
+    LiveData<Integer> contarBajoStock();
+
+    @Query("SELECT IFNULL(SUM(cantidad * precio), 0) FROM productos")
+    LiveData<Double> valorInventario();
+
+    @Query("UPDATE productos SET cantidad = cantidad + :delta WHERE id = :id")
+    void ajustarCantidad(long id, int delta);
+}

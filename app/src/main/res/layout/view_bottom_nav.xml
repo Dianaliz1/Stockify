@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Barra inferior compartida: se incluye con <include layout="@layout/view_bottom_nav"/> -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="100dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="76dp"
+        android:layout_gravity="bottom"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:elevation="8dp">
+
+        <TextView
+            android:id="@+id/navInicio"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Inicio"
+            android:textColor="@color/stockify_text_muted"
+            android:textSize="11sp"
+            android:drawableTop="@drawable/ic_home"
+            android:drawableTint="@color/stockify_text_muted"
+            android:drawablePadding="2dp"
+            android:clickable="true"
+            android:focusable="true"/>
+        <TextView
+            android:id="@+id/navInventario"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Inventario"
+            android:textColor="@color/stockify_text_muted"
+            android:textSize="11sp"
+            android:drawableTop="@drawable/ic_grid"
+            android:drawableTint="@color/stockify_text_muted"
+            android:drawablePadding="2dp"
+            android:clickable="true"
+            android:focusable="true"/>
+        <View android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+        <TextView
+            android:id="@+id/navMovimientos"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Movimientos"
+            android:textColor="@color/stockify_text_muted"
+            android:textSize="11sp"
+            android:drawableTop="@drawable/ic_swap"
+            android:drawableTint="@color/stockify_text_muted"
+            android:drawablePadding="2dp"
+            android:clickable="true"
+            android:focusable="true"/>
+        <TextView
+            android:id="@+id/navAjustes"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Ajustes"
+            android:textColor="@color/stockify_text_muted"
+            android:textSize="11sp"
+            android:drawableTop="@drawable/ic_sliders"
+            android:drawableTint="@color/stockify_text_muted"
+            android:drawablePadding="2dp"
+            android:clickable="true"
+            android:focusable="true"/>
+    </LinearLayout>
+
+    <ImageView
+        android:id="@+id/btnAgregarProducto"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="44dp"
+        android:padding="16dp"
+        android:src="@drawable/ic_plus"
+        android:background="@drawable/bg_fab"
+        android:elevation="12dp"
+        android:contentDescription="Agregar producto"
+        android:clickable="true"
+        android:focusable="true"/>
+</FrameLayout>

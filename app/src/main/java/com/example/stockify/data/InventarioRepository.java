@@ -1,0 +1,122 @@
+package com.example.stockify.data;
+
+import android.app.Application;
+import android.os.Handler;
+import android.os.Looper;
+
+import androidx.lifecycle.LiveData;
+
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class InventarioRepository {
+
+    public interface Resultado {
+        void onExito();
+
+        void onError(String mensaje);
+    }
+
+    public interface Lectura<T> {
+        void onResultado(T valor);
+    }
+
+    private final AppDatabase db;
+    private final ProductoDao productoDao;
+    private final MovimientoDao movimientoDao;
+    private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private final Handler main = new Handler(Looper.getMainLooper());
+
+    public InventarioRepository(Application app) {
+        db = AppDatabase.getInstance(app);
+        productoDao = db.productoDao();
+        movimientoDao = db.movimientoDao();
+    }
+
+    // ---------- Lecturas (LiveData: la pantalla se actualiza sola) ----------
+    public LiveData<Integer> totalProductos() { return productoDao.contarProductos(); }
+
+    public LiveData<Integer> totalBajoStock() { return productoDao.contarBajoStock(); }
+
+    public LiveData<Double> valorInventario() { return productoDao.valorInventario(); }
+
+    public LiveData<List<Producto>> productos() { return productoDao.obtenerTodos(); }
+
+    public LiveData<List<Producto>> buscar(String texto, boolean soloBajo) {
+        return productoDao.buscar(texto, soloBajo ? 1 : 0);
+    }
+
+    public LiveData<List<MovimientoConProducto>> ultimosMovimientos(int limite) {
+        return movimientoDao.ultimos(limite);
+    }
+
+    /** Carga un producto una sola vez (por ejemplo, para editarlo). Devuelve null si no existe. */
+    public void cargarProducto(long id, Lectura<Producto> lectura) {
+        io.execute(() -> {
+            Producto p = productoDao.obtenerPorId(id);
+            main.post(() -> lectura.onResultado(p));
+        });
+    }
+
+    // ---------- Escrituras (siempre fuera del hilo principal) ----------
+    public void agregarProducto(Producto producto, Resultado resultado) {
+        io.execute(() -> {
+            try {
+                productoDao.insertar(producto);
+                main.post(resultado::onExito);
+            } catch (RuntimeException e) {
+                main.post(() -> resultado.onError("No se pudo guardar el producto"));
+            }
+        });
+    }
+
+    public void actualizarProducto(Producto producto, Resultado resultado) {
+        io.execute(() -> {
+            try {
+                productoDao.actualizar(producto);
+                main.post(resultado::onExito);
+            } catch (RuntimeException e) {
+                main.post(() -> resultado.onError("No se pudo actualizar el producto"));
+            }
+        });
+    }
+
+    /** Borra el producto y, por la clave foránea, también sus movimientos. */
+    public void eliminarProducto(Producto producto, Resultado resultado) {
+        io.execute(() -> {
+            try {
+                productoDao.eliminar(producto);
+                main.post(resultado::onExito);
+            } catch (RuntimeException e) {
+                main.post(() -> resultado.onError("No se pudo eliminar el producto"));
+            }
+        });
+    }
+
+    /** Registra una entrada o salida y actualiza la cantidad del producto en una sola transacción. */
+    public void registrarMovimiento(long productoId, String tipo, int cantidad, Resultado resultado) {
+        io.execute(() -> {
+            try {
+                db.runInTransaction(() -> {
+                    if (cantidad <= 0) {
+                        throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
+                    }
+                    Producto p = productoDao.obtenerPorId(productoId);
+                    if (p == null) {
+                        throw new IllegalArgumentException("El producto no existe");
+                    }
+                    boolean esSalida = Movimiento.TIPO_SALIDA.equals(tipo);
+                    if (esSalida && p.cantidad < cantidad) {
+                        throw new IllegalStateException("Stock insuficiente (disponible: " + p.cantidad + ")");
+                    }
+                    productoDao.ajustarCantidad(productoId, esSalida ? -cantidad : cantidad);
+                    movimientoDao.insertar(new Movimiento(productoId, tipo, cantidad, System.currentTimeMillis()));
+                });
+                main.post(resultado::onExito);
+            } catch (RuntimeException e) {
+                main.post(() -> resultado.onError(e.getMessage()));
+            }
+        });
+    }
+}
