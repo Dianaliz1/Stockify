@@ -44,6 +44,8 @@ public class MainActivity extends AppCompatActivity {
         vm.getUltimosMovimientos().observe(this, adapter::submitList);
 
         // Botones de acción
+        findViewById(R.id.btnAgregarRapido).setOnClickListener(v ->
+                startActivity(new Intent(this, ProductoFormActivity.class)));
         findViewById(R.id.btnEntradaStock).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_ENTRADA));
         findViewById(R.id.btnSalidaStock).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_SALIDA));
         findViewById(R.id.btnReportes).setOnClickListener(v -> proximamente());

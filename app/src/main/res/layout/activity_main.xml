@@ -205,78 +205,154 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- ====== BOTONES DE ACCIÓN (estilo Suave) ====== -->
+            <!-- ====== ACCESOS RÁPIDOS (diseño A · Aurora) ====== -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="12dp"
+                android:text="Accesos rápidos"
+                android:textColor="@color/stockify_text"
+                android:textSize="17sp"
+                android:textStyle="bold"/>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginTop="6dp"
                 android:paddingStart="20dp"
                 android:paddingEnd="20dp"
                 android:paddingBottom="10dp"
                 android:clipChildren="false"
                 android:clipToPadding="false">
 
-                <TextView
+                <LinearLayout
+                    android:id="@+id/btnAgregarRapido"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="58dp"
+                        android:padding="18dp"
+                        android:src="@drawable/ic_plus"
+                        android:tint="@color/stockify_surface"
+                        android:background="@drawable/bg_quick_primary"
+                        android:elevation="6dp"
+                        android:contentDescription="@null"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Agregar"
+                        android:textColor="@color/stockify_text"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/btnEntradaStock"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:layout_marginStart="0dp"
-                    android:gravity="center"
-                    android:text="Entrada"
-                    android:textColor="@color/stockify_on_accent"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:background="@drawable/bg_pill_accent"
-                    android:elevation="0dp"
-                    android:drawableStart="@drawable/ic_arrow_up"
-                    android:drawableTint="@color/stockify_on_accent"
-                    android:drawablePadding="6dp"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
+                    android:layout_marginStart="10dp"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
                     android:clickable="true"
-                    android:focusable="true"/>
-                <TextView
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="58dp"
+                        android:padding="18dp"
+                        android:src="@drawable/ic_arrow_up"
+                        android:tint="@color/stockify_accent_dark"
+                        android:background="@drawable/bg_quick"
+                        android:elevation="3dp"
+                        android:contentDescription="@null"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Entrada"
+                        android:textColor="@color/stockify_text"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/btnSalidaStock"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
-                    android:gravity="center"
-                    android:text="Salida"
-                    android:textColor="@color/stockify_warning_dark"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:background="@drawable/bg_pill_white"
-                    android:elevation="3dp"
-                    android:drawableStart="@drawable/ic_arrow_down"
-                    android:drawableTint="@color/stockify_warning_dark"
-                    android:drawablePadding="6dp"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
                     android:clickable="true"
-                    android:focusable="true"/>
-                <TextView
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="58dp"
+                        android:padding="18dp"
+                        android:src="@drawable/ic_arrow_down"
+                        android:tint="@color/stockify_warning_dark"
+                        android:background="@drawable/bg_quick"
+                        android:elevation="3dp"
+                        android:contentDescription="@null"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Salida"
+                        android:textColor="@color/stockify_text"
+                        android:textSize="12sp"/>
+                </LinearLayout>
+
+                <LinearLayout
                     android:id="@+id/btnReportes"
                     android:layout_width="0dp"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="10dp"
-                    android:gravity="center"
-                    android:text="Reportes"
-                    android:textColor="@color/stockify_secondary"
-                    android:textSize="13sp"
-                    android:textStyle="bold"
-                    android:background="@drawable/bg_pill_white"
-                    android:elevation="3dp"
-                    android:drawableStart="@drawable/ic_chart"
-                    android:drawableTint="@color/stockify_secondary"
-                    android:drawablePadding="6dp"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="10dp"
+                    android:orientation="vertical"
+                    android:gravity="center_horizontal"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
                     android:clickable="true"
-                    android:focusable="true"/>
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="58dp"
+                        android:padding="18dp"
+                        android:src="@drawable/ic_chart"
+                        android:tint="@color/stockify_secondary"
+                        android:background="@drawable/bg_quick"
+                        android:elevation="3dp"
+                        android:contentDescription="@null"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Reportes"
+                        android:textColor="@color/stockify_text"
+                        android:textSize="12sp"/>
+                </LinearLayout>
             </LinearLayout>
 
             <!-- ====== ÚLTIMOS MOVIMIENTOS ====== -->
