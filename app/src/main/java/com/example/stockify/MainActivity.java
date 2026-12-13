@@ -67,8 +67,15 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, ReportesActivity.class)));
         findViewById(R.id.btnVerTodoMovimientos).setOnClickListener(v ->
                 startActivity(new Intent(this, MovimientosActivity.class)));
-        findViewById(R.id.cardBajoStock).setOnClickListener(v ->
-                startActivity(new Intent(this, InventarioActivity.class)));
+        findViewById(R.id.cardProductos).setOnClickListener(v -> abrirInventario(false));
+        findViewById(R.id.cardBajoStock).setOnClickListener(v -> abrirInventario(true));
+    }
+
+    /** Abre el Inventario con todos los productos o solo los de bajo stock. */
+    private void abrirInventario(boolean soloBajo) {
+        Intent i = new Intent(this, InventarioActivity.class);
+        i.putExtra(InventarioActivity.EXTRA_SOLO_BAJO, soloBajo);
+        startActivity(i);
     }
 
     private void abrirMovimiento(String tipo) {

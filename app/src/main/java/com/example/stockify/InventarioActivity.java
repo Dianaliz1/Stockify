@@ -15,8 +15,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 public class InventarioActivity extends AppCompatActivity {
 
+    /** Si es true, el Inventario abre con el filtro "Bajo stock" activo. */
+    public static final String EXTRA_SOLO_BAJO = "solo_bajo";
+
     private TextView chipTodos, chipBajoStock;
     private ProductoAdapter adapter;
+    private InventarioViewModel vm;
 
     @Override
     protected void onResume() {
@@ -32,7 +36,7 @@ public class InventarioActivity extends AppCompatActivity {
 
         NavegacionHelper.configurar(this, R.id.navInventario);
 
-        InventarioViewModel vm = new ViewModelProvider(this).get(InventarioViewModel.class);
+        vm = new ViewModelProvider(this).get(InventarioViewModel.class);
 
         TextView tvResumen = findViewById(R.id.tvResumen);
         View vacio = findViewById(R.id.tvVacio);
@@ -67,15 +71,26 @@ public class InventarioActivity extends AppCompatActivity {
             }
         });
 
-        chipTodos.setOnClickListener(v -> {
-            vm.setSoloBajo(false);
-            marcarFiltro(false);
-        });
-        chipBajoStock.setOnClickListener(v -> {
-            vm.setSoloBajo(true);
-            marcarFiltro(true);
-        });
-        marcarFiltro(false);
+        chipTodos.setOnClickListener(v -> aplicarFiltro(false));
+        chipBajoStock.setOnClickListener(v -> aplicarFiltro(true));
+        if (savedInstanceState == null) {
+            aplicarFiltro(getIntent().getBooleanExtra(EXTRA_SOLO_BAJO, false));
+        } else {
+            marcarFiltro(vm.isSoloBajo());
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.hasExtra(EXTRA_SOLO_BAJO)) {
+            aplicarFiltro(intent.getBooleanExtra(EXTRA_SOLO_BAJO, false));
+        }
+    }
+
+    private void aplicarFiltro(boolean soloBajo) {
+        vm.setSoloBajo(soloBajo);
+        marcarFiltro(soloBajo);
     }
 
     private void marcarFiltro(boolean soloBajo) {

@@ -40,6 +40,10 @@ public class InventarioViewModel extends AndroidViewModel {
         filtro.setValue(new Filtro(texto, filtro.getValue().soloBajo));
     }
 
+    public boolean isSoloBajo() {
+        return filtro.getValue().soloBajo;
+    }
+
     public void setSoloBajo(boolean soloBajo) {
         filtro.setValue(new Filtro(filtro.getValue().texto, soloBajo));
     }
