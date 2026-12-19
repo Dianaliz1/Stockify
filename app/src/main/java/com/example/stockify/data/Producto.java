@@ -21,7 +21,12 @@ public class Producto {
     @ColumnInfo(name = "stock_minimo")
     public int stockMinimo;
 
+    /** Precio de venta al público. */
     public double precio;
+
+    /** Precio al que se compró (costo por unidad). La ganancia por unidad es precio - costo. */
+    @ColumnInfo(defaultValue = "0")
+    public double costo;
 
     public Producto(@NonNull String nombre, String categoria, int cantidad, int stockMinimo, double precio) {
         this.nombre = nombre;

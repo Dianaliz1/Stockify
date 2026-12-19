@@ -134,6 +134,58 @@
                 android:textColor="@color/stockify_text_muted"
                 android:textSize="12sp"
                 android:visibility="gone"/>
+
+            <!-- Solo al editar: registrar movimientos de este producto -->
+            <LinearLayout
+                android:id="@+id/filaMovimientos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/btnEntradaProducto"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:gravity="center"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="Entrada"
+                    android:textColor="@color/stockify_accent_dark"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:drawableStart="@drawable/ic_arrow_up"
+                    android:drawablePadding="6dp"
+                    android:drawableTint="@color/stockify_accent_dark"
+                    android:background="@drawable/bg_pill_white"
+                    android:backgroundTint="@color/stockify_accent_soft"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <TextView
+                    android:id="@+id/btnSalidaProducto"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:gravity="center"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="Salida"
+                    android:textColor="@color/stockify_warning_dark"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:drawableStart="@drawable/ic_arrow_down"
+                    android:drawablePadding="6dp"
+                    android:drawableTint="@color/stockify_warning_dark"
+                    android:background="@drawable/bg_pill_white"
+                    android:backgroundTint="@color/stockify_warning_soft"
+                    android:clickable="true"
+                    android:focusable="true"/>
+            </LinearLayout>
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -163,7 +215,31 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="6dp"
-                android:text="Precio unitario"
+                android:text="Precio de compra (lo que te costó)"
+                android:textColor="@color/stockify_text"
+                android:textSize="13sp"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/etCosto"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:background="@drawable/bg_input"
+                android:hint="0.00"
+                android:textColorHint="@color/stockify_text_muted"
+                android:textColor="@color/stockify_text"
+                android:textSize="15sp"
+                android:singleLine="true"
+                android:inputType="numberDecimal"
+                android:autofillHints="@null"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"
+                android:text="Precio de venta (al público)"
                 android:textColor="@color/stockify_text"
                 android:textSize="13sp"
                 android:textStyle="bold"/>
@@ -182,6 +258,14 @@
                 android:singleLine="true"
                 android:inputType="numberDecimal"
                 android:autofillHints="@null"/>
+            <TextView
+                android:id="@+id/tvGanancia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/stockify_text_muted"
+                android:textSize="12sp"
+                android:visibility="gone"/>
         </LinearLayout>
 
         <TextView

@@ -34,7 +34,7 @@ public class AjustesActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_ajustes);
 
-        NavegacionHelper.configurar(this, R.id.navAjustes);
+        NavegacionHelper.configurar(this, 0); // Ajustes se abre desde el avatar del inicio
         repo = new InventarioRepository(getApplication());
 
         tvMoneda = findViewById(R.id.tvMonedaActual);

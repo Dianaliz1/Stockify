@@ -6,14 +6,18 @@ import androidx.annotation.NonNull;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
+import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-@Database(entities = {Producto.class, Movimiento.class}, version = 1, exportSchema = false)
+@Database(entities = {Producto.class, Movimiento.class, Venta.class, VentaItem.class},
+        version = 2, exportSchema = true)
 public abstract class AppDatabase extends RoomDatabase {
 
     public abstract ProductoDao productoDao();
 
     public abstract MovimientoDao movimientoDao();
+
+    public abstract VentaDao ventaDao();
 
     private static volatile AppDatabase INSTANCE;
 
@@ -25,7 +29,7 @@ public abstract class AppDatabase extends RoomDatabase {
                                     context.getApplicationContext(),
                                     AppDatabase.class,
                                     "stockify.db")
-                            .addCallback(DATOS_DE_EJEMPLO)
+                            .addMigrations(MIGRACION_1_2)
                             .build();
                 }
             }
@@ -34,26 +38,24 @@ public abstract class AppDatabase extends RoomDatabase {
     }
 
     /**
-     * Solo se ejecuta la primera vez que se crea la base de datos.
-     * Sirve para ver la pantalla con datos; bórralo cuando ya tengas el formulario de productos.
+     * Versión 2: costo de cada producto y tablas de ventas (punto de venta).
+     * Los datos existentes se conservan; el costo de los productos actuales queda en 0.
+     * Cada cambio de estructura futuro lleva su migración (y se sube la versión).
      */
-    private static final RoomDatabase.Callback DATOS_DE_EJEMPLO = new RoomDatabase.Callback() {
+    static final Migration MIGRACION_1_2 = new Migration(1, 2) {
         @Override
-        public void onCreate(@NonNull SupportSQLiteDatabase db) {
-            super.onCreate(db);
-            long ahora = System.currentTimeMillis();
-            db.execSQL("INSERT INTO productos (nombre, categoria, cantidad, stock_minimo, precio) "
-                    + "VALUES ('Teclados mecánicos', 'Periféricos', 40, 10, 45.0)");
-            db.execSQL("INSERT INTO productos (nombre, categoria, cantidad, stock_minimo, precio) "
-                    + "VALUES ('Mouse inalámbricos', 'Periféricos', 6, 10, 15.0)");
-            db.execSQL("INSERT INTO productos (nombre, categoria, cantidad, stock_minimo, precio) "
-                    + "VALUES ('Monitores de 24 pulgadas', 'Pantallas', 15, 5, 120.0)");
-            db.execSQL("INSERT INTO movimientos (producto_id, tipo, cantidad, fecha) "
-                    + "VALUES (1, 'ENTRADA', 25, " + (ahora - 3_000) + ")");
-            db.execSQL("INSERT INTO movimientos (producto_id, tipo, cantidad, fecha) "
-                    + "VALUES (2, 'SALIDA', 8, " + (ahora - 2_000) + ")");
-            db.execSQL("INSERT INTO movimientos (producto_id, tipo, cantidad, fecha) "
-                    + "VALUES (3, 'ENTRADA', 15, " + (ahora - 1_000) + ")");
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE productos ADD COLUMN costo REAL NOT NULL DEFAULT 0");
+            db.execSQL("CREATE TABLE IF NOT EXISTS ventas ("
+                    + "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
+                    + "fecha INTEGER NOT NULL, total REAL NOT NULL, ganancia REAL NOT NULL)");
+            db.execSQL("CREATE TABLE IF NOT EXISTS venta_items ("
+                    + "id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
+                    + "venta_id INTEGER NOT NULL, producto_id INTEGER NOT NULL, "
+                    + "nombre TEXT NOT NULL, cantidad INTEGER NOT NULL, "
+                    + "precio_unitario REAL NOT NULL, costo_unitario REAL NOT NULL, "
+                    + "FOREIGN KEY(venta_id) REFERENCES ventas(id) ON UPDATE NO ACTION ON DELETE CASCADE)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS index_venta_items_venta_id ON venta_items (venta_id)");
         }
     };
 }

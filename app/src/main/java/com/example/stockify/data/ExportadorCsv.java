@@ -15,7 +15,7 @@ public final class ExportadorCsv {
 
     public static String productos(List<Producto> productos) {
         StringBuilder sb = new StringBuilder(BOM);
-        sb.append("Nombre,Categoría,Cantidad,Stock mínimo,Precio unitario,Valor total,Estado\r\n");
+        sb.append("Nombre,Categoría,Cantidad,Stock mínimo,Precio de venta,Precio de compra,Valor total,Estado\r\n");
         for (Producto p : productos) {
             boolean bajo = p.cantidad <= p.stockMinimo;
             sb.append(campo(p.nombre)).append(',')
@@ -23,6 +23,7 @@ public final class ExportadorCsv {
                     .append(p.cantidad).append(',')
                     .append(p.stockMinimo).append(',')
                     .append(numero(p.precio)).append(',')
+                    .append(numero(p.costo)).append(',')
                     .append(numero(p.cantidad * p.precio)).append(',')
                     .append(bajo ? "Bajo stock" : "En stock")
                     .append("\r\n");

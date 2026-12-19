@@ -7,6 +7,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 
 import com.example.stockify.data.InventarioRepository;
+import com.example.stockify.data.Producto;
 import com.example.stockify.data.MovimientoConProducto;
 
 import java.util.List;
@@ -23,6 +24,8 @@ public class MainViewModel extends AndroidViewModel {
     public LiveData<Integer> getTotalProductos() { return repo.totalProductos(); }
 
     public LiveData<Integer> getTotalBajoStock() { return repo.totalBajoStock(); }
+
+    public LiveData<List<Producto>> getProductosBajoStock() { return repo.productosBajoStock(); }
 
     public LiveData<Double> getValorInventario() { return repo.valorInventario(); }
 

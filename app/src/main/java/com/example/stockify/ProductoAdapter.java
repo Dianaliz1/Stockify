@@ -4,6 +4,7 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -69,11 +70,17 @@ public class ProductoAdapter extends ListAdapter<Producto, ProductoAdapter.VH> {
         h.badge.setTextColor(ContextCompat.getColor(ctx,
                 bajo ? R.color.stockify_warning_dark : R.color.stockify_accent_dark));
 
+        // Bajo stock: borde e ícono ámbar para que resalte en la lista
+        h.itemView.setBackgroundResource(bajo ? R.drawable.bg_card_bajo : R.drawable.bg_card);
+        h.icono.setImageResource(bajo ? R.drawable.ic_alert : R.drawable.ic_box);
+        h.icono.setBackgroundResource(bajo ? R.drawable.bg_tile_amber : R.drawable.bg_tile_teal);
+
         h.itemView.setOnClickListener(v -> listener.onClick(p));
     }
 
     static class VH extends RecyclerView.ViewHolder {
         final TextView nombre, sub, cantidad, badge;
+        final ImageView icono;
 
         VH(@NonNull View v) {
             super(v);
@@ -81,6 +88,7 @@ public class ProductoAdapter extends ListAdapter<Producto, ProductoAdapter.VH> {
             sub = v.findViewById(R.id.tvSub);
             cantidad = v.findViewById(R.id.tvCantidad);
             badge = v.findViewById(R.id.tvBadge);
+            icono = v.findViewById(R.id.ivIcono);
         }
     }
 }

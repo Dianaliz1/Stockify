@@ -30,6 +30,7 @@ public class InventarioRepository {
     private final AppDatabase db;
     private final ProductoDao productoDao;
     private final MovimientoDao movimientoDao;
+    private final VentaDao ventaDao;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -38,12 +39,15 @@ public class InventarioRepository {
         db = AppDatabase.getInstance(app);
         productoDao = db.productoDao();
         movimientoDao = db.movimientoDao();
+        ventaDao = db.ventaDao();
     }
 
     // ---------- Lecturas (LiveData: la pantalla se actualiza sola) ----------
     public LiveData<Integer> totalProductos() { return productoDao.contarProductos(); }
 
     public LiveData<Integer> totalBajoStock() { return productoDao.contarBajoStock(); }
+
+    public LiveData<List<Producto>> productosBajoStock() { return productoDao.bajoStock(); }
 
     public LiveData<Double> valorInventario() { return productoDao.valorInventario(); }
 
@@ -142,6 +146,64 @@ public class InventarioRepository {
         });
     }
 
+    /** Un renglón del carrito del punto de venta. */
+    public static class LineaVenta {
+        public final long productoId;
+        public final int cantidad;
+
+        public LineaVenta(long productoId, int cantidad) {
+            this.productoId = productoId;
+            this.cantidad = cantidad;
+        }
+    }
+
+    /**
+     * Cobra una venta en una sola transacción: descuenta el stock, deja una salida en el historial
+     * por cada producto y guarda la venta con los precios y costos de ese momento.
+     * Si algo falla (por ejemplo, falta stock) no se guarda nada.
+     */
+    public void registrarVenta(List<LineaVenta> lineas, Resultado resultado) {
+        io.execute(() -> {
+            try {
+                db.runInTransaction(() -> {
+                    if (lineas.isEmpty()) {
+                        throw new IllegalArgumentException("Agrega productos a la venta");
+                    }
+                    long ahora = System.currentTimeMillis();
+                    double total = 0;
+                    double costoTotal = 0;
+                    List<Producto> productos = new java.util.ArrayList<>();
+                    for (LineaVenta l : lineas) {
+                        Producto p = productoDao.obtenerPorId(l.productoId);
+                        if (p == null) {
+                            throw new IllegalStateException("Un producto de la venta ya no existe");
+                        }
+                        if (l.cantidad <= 0 || p.cantidad < l.cantidad) {
+                            throw new IllegalStateException("Stock insuficiente de " + p.nombre
+                                    + " (disponible: " + p.cantidad + ")");
+                        }
+                        total += p.precio * l.cantidad;
+                        costoTotal += p.costo * l.cantidad;
+                        productos.add(p);
+                    }
+                    long ventaId = ventaDao.insertar(new Venta(ahora, total, total - costoTotal));
+                    List<VentaItem> items = new java.util.ArrayList<>();
+                    for (int i = 0; i < lineas.size(); i++) {
+                        LineaVenta l = lineas.get(i);
+                        Producto p = productos.get(i);
+                        productoDao.ajustarCantidad(p.id, -l.cantidad);
+                        movimientoDao.insertar(new Movimiento(p.id, Movimiento.TIPO_SALIDA, l.cantidad, ahora));
+                        items.add(new VentaItem(ventaId, p.id, p.nombre, l.cantidad, p.precio, p.costo));
+                    }
+                    ventaDao.insertarItems(items);
+                });
+                main.post(resultado::onExito);
+            } catch (RuntimeException e) {
+                main.post(() -> resultado.onError(e.getMessage()));
+            }
+        });
+    }
+
     // ---------- Ajustes: exportar y borrar ----------
 
     /** Escribe el inventario (o los movimientos) en CSV en el archivo que eligió la persona. */
@@ -165,6 +227,7 @@ public class InventarioRepository {
         io.execute(() -> {
             try {
                 db.runInTransaction(() -> {
+                    ventaDao.borrarTodas();
                     movimientoDao.borrarTodos();
                     productoDao.borrarTodos();
                 });

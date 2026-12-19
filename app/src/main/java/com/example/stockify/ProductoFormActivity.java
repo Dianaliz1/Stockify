@@ -1,5 +1,6 @@
 package com.example.stockify;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -10,6 +11,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.stockify.data.InventarioRepository;
+import com.example.stockify.data.Movimiento;
 import com.example.stockify.data.Producto;
 
 import java.util.Locale;
@@ -23,7 +25,7 @@ public class ProductoFormActivity extends AppCompatActivity {
     private Producto actual;          // null cuando es un producto nuevo
     private boolean editando;
 
-    private EditText etNombre, etCategoria, etCantidad, etStockMinimo, etPrecio;
+    private EditText etNombre, etCategoria, etCantidad, etStockMinimo, etPrecio, etCosto;
 
     private final InventarioRepository.Resultado alTerminar = new InventarioRepository.Resultado() {
         @Override
@@ -49,6 +51,30 @@ public class ProductoFormActivity extends AppCompatActivity {
         etCantidad = findViewById(R.id.etCantidad);
         etStockMinimo = findViewById(R.id.etStockMinimo);
         etPrecio = findViewById(R.id.etPrecio);
+        etCosto = findViewById(R.id.etCosto);
+        TextView tvGanancia = findViewById(R.id.tvGanancia);
+        // Ganancia por unidad en vivo: precio de venta menos precio de compra
+        android.text.TextWatcher calcularGanancia = new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int st, int c, int a) { }
+
+            @Override public void onTextChanged(CharSequence s, int st, int b, int c) { }
+
+            @Override
+            public void afterTextChanged(android.text.Editable s) {
+                double venta = leerDecimal(etPrecio);
+                double costo = leerDecimal(etCosto);
+                if (venta <= 0 || costo <= 0) {
+                    tvGanancia.setVisibility(View.GONE);
+                    return;
+                }
+                double ganancia = venta - costo;
+                tvGanancia.setVisibility(View.VISIBLE);
+                tvGanancia.setText("Ganancia por unidad: " + Ajustes.dinero(ProductoFormActivity.this, ganancia, 2)
+                        + " (" + Math.round(ganancia * 100 / costo) + "% sobre el costo)");
+            }
+        };
+        etPrecio.addTextChangedListener(calcularGanancia);
+        etCosto.addTextChangedListener(calcularGanancia);
         TextView tvTitulo = findViewById(R.id.tvTituloForm);
         View btnEliminar = findViewById(R.id.btnEliminar);
 
@@ -65,6 +91,9 @@ public class ProductoFormActivity extends AppCompatActivity {
             // La cantidad solo cambia con entradas/salidas para que el historial sea coherente.
             etCantidad.setEnabled(false);
             findViewById(R.id.tvAyudaCantidad).setVisibility(View.VISIBLE);
+            findViewById(R.id.filaMovimientos).setVisibility(View.VISIBLE);
+            findViewById(R.id.btnEntradaProducto).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_ENTRADA));
+            findViewById(R.id.btnSalidaProducto).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_SALIDA));
 
             repo.cargarProducto(id, p -> {
                 if (p == null) {
@@ -77,10 +106,34 @@ public class ProductoFormActivity extends AppCompatActivity {
                 etCantidad.setText(String.valueOf(p.cantidad));
                 etStockMinimo.setText(String.valueOf(p.stockMinimo));
                 etPrecio.setText(String.format(Locale.US, "%.2f", p.precio));
+                etCosto.setText(String.format(Locale.US, "%.2f", p.costo));
             });
         } else {
             etCantidad.setText("0");
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Al volver de una entrada o salida, refresca solo la cantidad (sin pisar lo que se esté editando).
+        if (actual == null) return;
+        repo.cargarProducto(actual.id, p -> {
+            if (p == null) {
+                finish();
+                return;
+            }
+            actual.cantidad = p.cantidad;
+            etCantidad.setText(String.valueOf(p.cantidad));
+        });
+    }
+
+    private void abrirMovimiento(String tipo) {
+        if (actual == null) return; // todavía cargando
+        Intent i = new Intent(this, MovimientoFormActivity.class);
+        i.putExtra(MovimientoFormActivity.EXTRA_TIPO, tipo);
+        i.putExtra(MovimientoFormActivity.EXTRA_PRODUCTO_ID, actual.id);
+        startActivity(i);
     }
 
     private void guardar() {
@@ -95,17 +148,19 @@ public class ProductoFormActivity extends AppCompatActivity {
         String categoria = etCategoria.getText().toString().trim();
         int stockMinimo = leerEntero(etStockMinimo);
         double precio = leerDecimal(etPrecio);
+        double costo = leerDecimal(etCosto);
 
         if (editando) {
             actual.nombre = nombre;
             actual.categoria = categoria;
             actual.stockMinimo = stockMinimo;
             actual.precio = precio;
+            actual.costo = costo;
             repo.actualizarProducto(actual, alTerminar);
         } else {
-            repo.agregarProducto(
-                    new Producto(nombre, categoria, leerEntero(etCantidad), stockMinimo, precio),
-                    alTerminar);
+            Producto nuevo = new Producto(nombre, categoria, leerEntero(etCantidad), stockMinimo, precio);
+            nuevo.costo = costo;
+            repo.agregarProducto(nuevo, alTerminar);
         }
     }
 

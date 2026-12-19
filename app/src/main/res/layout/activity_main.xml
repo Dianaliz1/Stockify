@@ -75,6 +75,9 @@
 
                         <TextView
                             android:id="@+id/btnPerfil"
+                            android:contentDescription="Ajustes"
+                            android:clickable="true"
+                            android:focusable="true"
                             android:layout_width="44dp"
                             android:layout_height="44dp"
                             android:gravity="center"
@@ -132,6 +135,68 @@
                                 android:tint="@color/stockify_accent"
                                 android:contentDescription="@null"/>
                         </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Aviso de bajo stock: solo visible si hay productos en o bajo su mínimo -->
+                    <LinearLayout
+                        android:id="@+id/avisoBajoStock"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:padding="12dp"
+                        android:background="@drawable/bg_aviso_bajo"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:padding="8dp"
+                            android:src="@drawable/ic_alert"
+                            android:background="@drawable/bg_tile_amber"
+                            android:contentDescription="@null"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:layout_marginEnd="8dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvAvisoTitulo"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1 producto por agotarse"
+                                android:textColor="@color/stockify_warning_dark"
+                                android:textSize="14sp"
+                                android:textStyle="bold"/>
+
+                            <TextView
+                                android:id="@+id/tvAvisoDetalle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:maxLines="2"
+                                android:ellipsize="end"
+                                android:textColor="@color/stockify_text_muted"
+                                android:textSize="12sp"/>
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Ver"
+                            android:textColor="@color/stockify_warning_dark"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            android:drawableEnd="@drawable/ic_chevron_right"
+                            android:drawableTint="@color/stockify_warning_dark"
+                            android:gravity="center_vertical"/>
                     </LinearLayout>
                 </LinearLayout>
             </FrameLayout>

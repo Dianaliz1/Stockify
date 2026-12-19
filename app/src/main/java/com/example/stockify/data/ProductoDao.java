@@ -41,6 +41,10 @@ public interface ProductoDao {
     @Query("SELECT COUNT(*) FROM productos WHERE cantidad <= stock_minimo")
     LiveData<Integer> contarBajoStock();
 
+    /** Productos en o bajo su mínimo, los más urgentes primero. */
+    @Query("SELECT * FROM productos WHERE cantidad <= stock_minimo ORDER BY cantidad, nombre")
+    LiveData<List<Producto>> bajoStock();
+
     @Query("SELECT IFNULL(SUM(cantidad * precio), 0) FROM productos")
     LiveData<Double> valorInventario();
 

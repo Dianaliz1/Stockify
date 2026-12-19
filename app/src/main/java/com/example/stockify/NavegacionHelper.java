@@ -10,9 +10,12 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.LifecycleOwner;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+
+import com.example.stockify.data.InventarioRepository;
 
 /** Conecta la barra inferior (view_bottom_nav) en cada pantalla. */
 public final class NavegacionHelper {
@@ -20,7 +23,7 @@ public final class NavegacionHelper {
     private NavegacionHelper() {}
 
     public static void configurar(Activity a, int itemActivoId) {
-        int[] items = {R.id.navInicio, R.id.navInventario, R.id.navMovimientos, R.id.navAjustes};
+        int[] items = {R.id.navInicio, R.id.navInventario, R.id.navMovimientos, R.id.navVender};
         for (int id : items) {
             TextView t = a.findViewById(id);
             boolean activo = id == itemActivoId;
@@ -37,13 +40,15 @@ public final class NavegacionHelper {
                 ir(a, InventarioActivity.class, itemActivoId == R.id.navInventario));
         a.findViewById(R.id.navMovimientos).setOnClickListener(v ->
                 ir(a, MovimientosActivity.class, itemActivoId == R.id.navMovimientos));
-        a.findViewById(R.id.navAjustes).setOnClickListener(v ->
-                ir(a, AjustesActivity.class, itemActivoId == R.id.navAjustes));
+        // Vender abre el punto de venta encima de la pantalla actual (con flecha para volver)
+        a.findViewById(R.id.navVender).setOnClickListener(v ->
+                a.startActivity(new Intent(a, VentaActivity.class)));
 
         a.findViewById(R.id.btnAgregarProducto).setOnClickListener(v ->
                 a.startActivity(new Intent(a, ProductoFormActivity.class)));
 
         ajustarABordes(a);
+        mostrarContadorBajoStock(a);
     }
 
     /**
@@ -51,6 +56,17 @@ public final class NavegacionHelper {
      * la barra de gestos del sistema para que no la tape, y los íconos del estado van en blanco
      * porque estas pantallas tienen el encabezado oscuro arriba.
      */
+    /** Contador ámbar sobre Inventario con los productos en o bajo su mínimo (oculto si son 0). */
+    private static void mostrarContadorBajoStock(Activity a) {
+        if (!(a instanceof LifecycleOwner)) return;
+        TextView badge = a.findViewById(R.id.navBadgeInventario);
+        new InventarioRepository(a.getApplication()).totalBajoStock().observe((LifecycleOwner) a, n -> {
+            int total = n == null ? 0 : n;
+            badge.setVisibility(total > 0 ? View.VISIBLE : View.GONE);
+            badge.setText(total > 99 ? "99+" : String.valueOf(total));
+        });
+    }
+
     private static void ajustarABordes(Activity a) {
         View nav = a.findViewById(R.id.bottomNav);
         int altoBase = nav.getLayoutParams().height;
