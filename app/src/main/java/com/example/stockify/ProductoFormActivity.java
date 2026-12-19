@@ -88,12 +88,12 @@ public class ProductoFormActivity extends AppCompatActivity {
         if (editando) {
             tvTitulo.setText("Editar producto");
             btnEliminar.setVisibility(View.VISIBLE);
-            // La cantidad solo cambia con entradas/salidas para que el historial sea coherente.
+            // La cantidad solo cambia con entradas y ventas para que el historial sea coherente.
             etCantidad.setEnabled(false);
             findViewById(R.id.tvAyudaCantidad).setVisibility(View.VISIBLE);
             findViewById(R.id.filaMovimientos).setVisibility(View.VISIBLE);
             findViewById(R.id.btnEntradaProducto).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_ENTRADA));
-            findViewById(R.id.btnSalidaProducto).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_SALIDA));
+            findViewById(R.id.btnSalidaProducto).setOnClickListener(v -> venderEste());
 
             repo.cargarProducto(id, p -> {
                 if (p == null) {
@@ -126,6 +126,13 @@ public class ProductoFormActivity extends AppCompatActivity {
             actual.cantidad = p.cantidad;
             etCantidad.setText(String.valueOf(p.cantidad));
         });
+    }
+
+    private void venderEste() {
+        if (actual == null) return; // todavía cargando
+        Intent i = new Intent(this, VentaActivity.class);
+        i.putExtra(VentaActivity.EXTRA_BUSCAR, actual.nombre);
+        startActivity(i);
     }
 
     private void abrirMovimiento(String tipo) {

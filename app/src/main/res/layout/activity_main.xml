@@ -374,7 +374,7 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:id="@+id/btnSalidaStock"
+                    android:id="@+id/btnVentas"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -390,7 +390,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="58dp"
                         android:padding="18dp"
-                        android:src="@drawable/ic_arrow_down"
+                        android:src="@drawable/ic_cart"
                         android:tint="@color/stockify_warning_dark"
                         android:background="@drawable/bg_quick"
                         android:elevation="3dp"
@@ -400,7 +400,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:text="Salida"
+                        android:text="Ventas"
                         android:textColor="@color/stockify_text"
                         android:textSize="12sp"/>
                 </LinearLayout>

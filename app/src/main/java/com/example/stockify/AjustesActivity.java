@@ -44,6 +44,8 @@ public class AjustesActivity extends AppCompatActivity {
 
         tvTema = findViewById(R.id.tvTemaActual);
         tvTema.setText(Ajustes.nombreTema(this));
+        findViewById(R.id.rowProveedores).setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, ProveedoresActivity.class)));
         findViewById(R.id.rowTema).setOnClickListener(v -> elegirTema());
         findViewById(R.id.rowExportarInventario).setOnClickListener(v -> exportar(false));
         findViewById(R.id.rowExportarMovimientos).setOnClickListener(v -> exportar(true));
@@ -109,7 +111,7 @@ public class AjustesActivity extends AppCompatActivity {
     private void confirmarBorrarTodo() {
         new AlertDialog.Builder(this)
                 .setTitle("¿Borrar todos los datos?")
-                .setMessage("Se eliminarán todos los productos y movimientos. Esta acción no se puede deshacer. "
+                .setMessage("Se eliminarán todos los productos, movimientos, ventas y proveedores. Esta acción no se puede deshacer. "
                         + "Si quieres conservar una copia, primero exporta el inventario y los movimientos.")
                 .setPositiveButton("Borrar todo", (d, w) -> repo.borrarTodo(new InventarioRepository.Resultado() {
                     @Override

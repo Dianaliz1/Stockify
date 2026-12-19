@@ -1,6 +1,7 @@
 package com.example.stockify.data;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.ForeignKey;
@@ -33,6 +34,15 @@ public class Movimiento {
 
     /** Milisegundos desde 1970 (System.currentTimeMillis()). */
     public long fecha;
+
+    /** Solo en entradas: a quién se le compró (opcional). */
+    @Nullable
+    @ColumnInfo(name = "proveedor_id")
+    public Long proveedorId;
+
+    /** Solo en entradas: lo que costó cada unidad. Cantidad por costo es el egreso. */
+    @ColumnInfo(name = "costo_unitario", defaultValue = "0")
+    public double costoUnitario;
 
     public Movimiento(long productoId, @NonNull String tipo, int cantidad, long fecha) {
         this.productoId = productoId;

@@ -112,7 +112,7 @@
                 android:paddingEnd="16dp"
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp"
-                android:text="Salidas"
+                android:text="Ventas"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:clickable="true"
@@ -151,7 +151,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:gravity="center"
-                android:text="No hay movimientos para mostrar.\nRegistra una entrada o salida desde Inicio."
+                android:text="No hay movimientos para mostrar.\nRegistra una entrada o una venta desde Inicio."
                 android:textColor="@color/stockify_text_muted"
                 android:textSize="14sp"
                 android:visibility="gone"/>

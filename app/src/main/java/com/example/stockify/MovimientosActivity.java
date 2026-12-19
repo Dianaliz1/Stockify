@@ -15,7 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.stockify.data.Movimiento;
 import com.example.stockify.data.MovimientoConProducto;
 
-/** Historial completo de entradas y salidas, con búsqueda por producto y filtro por tipo. */
+/** Historial completo de entradas y ventas, con búsqueda por producto y filtro por tipo. */
 public class MovimientosActivity extends AppCompatActivity {
 
     private TextView chipTodos, chipEntradas, chipSalidas;
@@ -52,7 +52,7 @@ public class MovimientosActivity extends AppCompatActivity {
                 }
             }
             tvResumen.setText((total == 1 ? "1 movimiento" : total + " movimientos")
-                    + " · " + entradas + " entradas · " + (total - entradas) + " salidas");
+                    + " · " + entradas + " entradas · " + (total - entradas) + " ventas");
             vacio.setVisibility(total == 0 ? View.VISIBLE : View.GONE);
             tarjeta.setVisibility(total == 0 ? View.GONE : View.VISIBLE);
         });

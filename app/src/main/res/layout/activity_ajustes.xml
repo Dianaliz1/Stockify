@@ -39,7 +39,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Moneda, tema y datos de la app"
+                    android:text="Moneda, tema, proveedores y datos"
                     android:textColor="@color/stockify_on_primary_muted"
                     android:textSize="13sp"/>
             </LinearLayout>
@@ -185,6 +185,67 @@
                         android:tint="@color/stockify_text_muted"
                         android:contentDescription="@null"/>
                 </LinearLayout>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="68dp"
+                    android:background="@color/stockify_border"/>
+
+                <LinearLayout
+                    android:id="@+id/rowProveedores"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="64dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="10dp"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_truck"
+                        android:tint="@color/stockify_secondary_text"
+                        android:background="@drawable/bg_tile"
+                        android:backgroundTint="@color/stockify_primary_soft"
+                        android:contentDescription="@null"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Proveedores"
+                            android:textColor="@color/stockify_text"
+                            android:textSize="15sp"
+                            android:textStyle="bold"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="A quién le compras tu mercancía"
+                            android:textColor="@color/stockify_text_muted"
+                            android:textSize="12sp"/>
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_chevron_right"
+                        android:tint="@color/stockify_text_muted"
+                        android:contentDescription="@null"/>
+                </LinearLayout>
             </LinearLayout>
 
             <TextView
@@ -314,7 +375,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Historial de entradas y salidas en CSV"
+                            android:text="Historial de entradas y ventas en CSV"
                             android:textColor="@color/stockify_text_muted"
                             android:textSize="12sp"/>
                     </LinearLayout>

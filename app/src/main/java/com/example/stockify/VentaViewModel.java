@@ -101,7 +101,7 @@ public class VentaViewModel extends AndroidViewModel {
 
     public void vaciar() { carrito.setValue(new HashMap<>()); }
 
-    public void cobrar(InventarioRepository.Resultado resultado) {
-        repo.registrarVenta(lineas(), resultado);
+    public void cobrar(double descuento, InventarioRepository.Resultado resultado) {
+        repo.registrarVenta(lineas(), descuento, resultado);
     }
 }

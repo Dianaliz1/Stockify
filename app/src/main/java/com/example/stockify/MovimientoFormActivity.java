@@ -10,6 +10,9 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.content.Intent;
+import com.example.stockify.data.Proveedor;
+import java.util.Locale;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -33,7 +36,12 @@ public class MovimientoFormActivity extends AppCompatActivity {
 
     private Spinner spProducto;
     private EditText etCantidad;
-    private TextView tvStockActual, tvNuevoStock;
+    private TextView tvStockActual, tvNuevoStock, tvTotalCompra;
+    private EditText etCosto;
+    private Spinner spProveedor;
+    private final List<Proveedor> proveedores = new ArrayList<>();
+    /** Producto del que ya se rellenó el costo, para no pisar lo que la persona escriba. */
+    private long costoPrecargadoDe = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,6 +58,13 @@ public class MovimientoFormActivity extends AppCompatActivity {
         etCantidad = findViewById(R.id.etCantidadMov);
         tvStockActual = findViewById(R.id.tvStockActual);
         tvNuevoStock = findViewById(R.id.tvNuevoStock);
+        tvTotalCompra = findViewById(R.id.tvTotalCompra);
+        etCosto = findViewById(R.id.etCostoMov);
+        spProveedor = findViewById(R.id.spProveedor);
+        // Costo y proveedor solo aplican a las entradas (compras)
+        findViewById(R.id.bloqueCompra).setVisibility(esSalida ? View.GONE : View.VISIBLE);
+        findViewById(R.id.btnAdministrarProveedores).setOnClickListener(v ->
+                startActivity(new Intent(this, ProveedoresActivity.class)));
 
         // Aspecto según el tipo: entrada (turquesa) o salida (ámbar)
         tvTitulo.setText(esSalida ? "Salida de stock" : "Entrada de stock");
@@ -82,6 +97,36 @@ public class MovimientoFormActivity extends AppCompatActivity {
             public void afterTextChanged(Editable s) {
                 actualizarResumen();
             }
+        });
+
+        etCosto.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int st, int c, int a) { }
+
+            @Override public void onTextChanged(CharSequence s, int st, int b, int c) { }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                actualizarResumen();
+            }
+        });
+
+        repo.proveedores().observe(this, lista -> {
+            long elegido = spProveedor.getSelectedItemPosition() > 0
+                    && spProveedor.getSelectedItemPosition() <= proveedores.size()
+                    ? proveedores.get(spProveedor.getSelectedItemPosition() - 1).id : -1;
+            proveedores.clear();
+            if (lista != null) proveedores.addAll(lista);
+            List<String> nombres = new ArrayList<>();
+            nombres.add("Sin proveedor");
+            int indice = 0;
+            for (int i = 0; i < proveedores.size(); i++) {
+                nombres.add(proveedores.get(i).nombre);
+                if (proveedores.get(i).id == elegido) indice = i + 1;
+            }
+            ArrayAdapter<String> adapter = new ArrayAdapter<>(this, R.layout.item_spinner, nombres);
+            adapter.setDropDownViewResource(R.layout.item_spinner_dropdown);
+            spProveedor.setAdapter(adapter);
+            spProveedor.setSelection(indice);
         });
 
         repo.productos().observe(this, lista -> {
@@ -117,6 +162,14 @@ public class MovimientoFormActivity extends AppCompatActivity {
         }
     }
 
+    private double costoEscrito() {
+        try {
+            return Double.parseDouble(etCosto.getText().toString().trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
     /** Muestra el stock actual y cómo quedará después del movimiento. */
     private void actualizarResumen() {
         Producto p = productoActual();
@@ -126,6 +179,14 @@ public class MovimientoFormActivity extends AppCompatActivity {
             return;
         }
         tvStockActual.setText("Stock actual: " + p.cantidad);
+
+        // Al elegir un producto, propone su último precio de compra
+        if (!esSalida && costoPrecargadoDe != p.id) {
+            costoPrecargadoDe = p.id;
+            etCosto.setText(p.costo > 0 ? String.format(Locale.US, "%.2f", p.costo) : "");
+        }
+        double total = cantidadEscrita() * costoEscrito();
+        tvTotalCompra.setText(total > 0 ? "Total de la compra: " + Ajustes.dinero(this, total, 2) + " (egreso)" : "");
 
         int c = cantidadEscrita();
         if (c <= 0) {
@@ -164,7 +225,11 @@ public class MovimientoFormActivity extends AppCompatActivity {
         }
 
         String tipo = esSalida ? Movimiento.TIPO_SALIDA : Movimiento.TIPO_ENTRADA;
-        repo.registrarMovimiento(p.id, tipo, cantidad, new InventarioRepository.Resultado() {
+        int posProveedor = spProveedor.getSelectedItemPosition();
+        Long proveedorId = !esSalida && posProveedor > 0 && posProveedor <= proveedores.size()
+                ? proveedores.get(posProveedor - 1).id : null;
+        repo.registrarMovimiento(p.id, tipo, cantidad, esSalida ? 0 : costoEscrito(), proveedorId,
+                new InventarioRepository.Resultado() {
             @Override
             public void onExito() {
                 Toast.makeText(MovimientoFormActivity.this,

@@ -1,5 +1,6 @@
 package com.example.stockify.data;
 
+import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
@@ -13,8 +14,12 @@ public class Venta {
     /** Milisegundos desde 1970. */
     public long fecha;
 
-    /** Total cobrado (suma de precio de venta por cantidad). */
+    /** Total cobrado: suma de precio de venta por cantidad, menos el descuento. */
     public double total;
+
+    /** Descuento aplicado al cobrar, en dinero (0 si no hubo). Subtotal = total + descuento. */
+    @ColumnInfo(defaultValue = "0")
+    public double descuento;
 
     /** Total menos el costo de lo vendido. */
     public double ganancia;

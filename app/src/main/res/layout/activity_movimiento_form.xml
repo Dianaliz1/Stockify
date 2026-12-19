@@ -125,6 +125,95 @@
                 android:textColor="@color/stockify_text_muted"
                 android:textSize="13sp"
                 android:textStyle="bold"/>
+
+            <!-- Solo en entradas: costo y proveedor -->
+            <LinearLayout
+                android:id="@+id/bloqueCompra"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="Precio de compra (por unidad)"
+                    android:textColor="@color/stockify_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold"/>
+
+                <EditText
+                    android:id="@+id/etCostoMov"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="0.00"
+                    android:textColorHint="@color/stockify_text_muted"
+                    android:textColor="@color/stockify_text"
+                    android:textSize="15sp"
+                    android:singleLine="true"
+                    android:inputType="numberDecimal"
+                    android:autofillHints="@null"/>
+
+                <TextView
+                    android:id="@+id/tvTotalCompra"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="@color/stockify_warning_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="Proveedor (opcional)"
+                    android:textColor="@color/stockify_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold"/>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="@drawable/bg_input">
+
+                    <Spinner
+                        android:id="@+id/spProveedor"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@null"
+                        android:spinnerMode="dropdown"/>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center_vertical|end"
+                        android:layout_marginEnd="14dp"
+                        android:src="@drawable/ic_chevron_down"
+                        android:tint="@color/stockify_text_muted"
+                        android:contentDescription="@null"/>
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/btnAdministrarProveedores"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="Administrar proveedores"
+                    android:textColor="@color/stockify_accent_dark"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true"/>
+            </LinearLayout>
+
         </LinearLayout>
 
         <TextView

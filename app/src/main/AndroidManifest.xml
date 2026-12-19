@@ -39,6 +39,13 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".ProveedoresActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".FinanzasActivity"
+            android:exported="false" />
+        <activity
             android:name=".AjustesActivity"
             android:exported="false" />
         <activity

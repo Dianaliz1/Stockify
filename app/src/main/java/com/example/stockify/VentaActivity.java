@@ -22,6 +22,9 @@ import com.example.stockify.data.InventarioRepository;
 /** Punto de venta: se eligen productos con − y +, y al cobrar se descuenta el stock. */
 public class VentaActivity extends AppCompatActivity {
 
+    /** Texto con el que se abre la búsqueda (por ejemplo, el producto de la ficha). */
+    public static final String EXTRA_BUSCAR = "buscar";
+
     private VentaViewModel vm;
     private TextView tvArticulos, tvTotal;
 
@@ -80,6 +83,9 @@ public class VentaActivity extends AppCompatActivity {
             }
         });
 
+        String inicial = getIntent().getStringExtra(EXTRA_BUSCAR);
+        if (inicial != null) etBuscar.setText(inicial);
+
         findViewById(R.id.btnCobrar).setOnClickListener(v -> confirmarCobro());
     }
 
@@ -89,31 +95,103 @@ public class VentaActivity extends AppCompatActivity {
         tvTotal.setText(Ajustes.dinero(this, vm.totalDinero(), 2));
     }
 
+    /** Modal de cobro: permite aplicar un descuento por porcentaje o por monto antes de cobrar. */
     private void confirmarCobro() {
         if (vm.totalArticulos() == 0) {
             Toast.makeText(this, "Agrega productos para cobrar", Toast.LENGTH_SHORT).show();
             return;
         }
-        String total = Ajustes.dinero(this, vm.totalDinero(), 2);
+        double subtotal = vm.totalDinero();
         int n = vm.totalArticulos();
-        new AlertDialog.Builder(this)
-                .setTitle("Cobrar venta")
-                .setMessage((n == 1 ? "1 artículo" : n + " artículos") + " · Total " + total)
-                .setPositiveButton("Cobrar", (d, w) -> vm.cobrar(new InventarioRepository.Resultado() {
-                    @Override
-                    public void onExito() {
-                        vm.vaciar();
-                        Toast.makeText(VentaActivity.this, "Venta registrada · " + total,
-                                Toast.LENGTH_LONG).show();
-                    }
 
-                    @Override
-                    public void onError(String mensaje) {
-                        Toast.makeText(VentaActivity.this, mensaje, Toast.LENGTH_LONG).show();
-                    }
-                }))
+        View vista = getLayoutInflater().inflate(R.layout.dialog_cobro, null);
+        TextView tvSubtotal = vista.findViewById(R.id.tvCobroSubtotal);
+        TextView chipPorc = vista.findViewById(R.id.chipDescPorcentaje);
+        TextView chipMonto = vista.findViewById(R.id.chipDescMonto);
+        EditText etDesc = vista.findViewById(R.id.etDescuento);
+        TextView tvDesc = vista.findViewById(R.id.tvCobroDescuento);
+        TextView tvTotal = vista.findViewById(R.id.tvCobroTotal);
+        tvSubtotal.setText((n == 1 ? "1 artículo" : n + " artículos") + " · Subtotal "
+                + Ajustes.dinero(this, subtotal, 2));
+
+        boolean[] porPorcentaje = {true};
+        Runnable actualizar = () -> {
+            double desc = descuentoEscrito(etDesc, porPorcentaje[0], subtotal);
+            tvDesc.setText(desc > 0 ? "Descuento: -" + Ajustes.dinero(this, desc, 2) : "");
+            tvTotal.setText(Ajustes.dinero(this, Math.max(subtotal - desc, 0), 2));
+        };
+        Runnable estilos = () -> {
+            estilizarChip(chipPorc, porPorcentaje[0]);
+            estilizarChip(chipMonto, !porPorcentaje[0]);
+            etDesc.setHint(porPorcentaje[0] ? "Ej. 10 (%)" : "Ej. 5.00");
+            etDesc.setError(null);
+            actualizar.run();
+        };
+        chipPorc.setOnClickListener(v -> { porPorcentaje[0] = true; etDesc.setText(""); estilos.run(); });
+        chipMonto.setOnClickListener(v -> { porPorcentaje[0] = false; etDesc.setText(""); estilos.run(); });
+        etDesc.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int st, int c, int a) { }
+
+            @Override public void onTextChanged(CharSequence s, int st, int b, int c) { }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                actualizar.run();
+            }
+        });
+        estilos.run();
+
+        AlertDialog dialogo = new AlertDialog.Builder(this)
+                .setTitle("Cobrar venta")
+                .setView(vista)
+                .setPositiveButton("Cobrar", null)
                 .setNegativeButton("Cancelar", null)
-                .show();
+                .create();
+        dialogo.setOnShowListener(d -> dialogo.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            double escrito = leer(etDesc);
+            double limite = porPorcentaje[0] ? 100 : subtotal;
+            if (escrito > limite) {
+                etDesc.setError(porPorcentaje[0] ? "No puede pasar de 100%" : "No puede ser mayor al subtotal");
+                return;
+            }
+            double desc = descuentoEscrito(etDesc, porPorcentaje[0], subtotal);
+            double total = subtotal - desc;
+            dialogo.dismiss();
+            vm.cobrar(desc, new InventarioRepository.Resultado() {
+                @Override
+                public void onExito() {
+                    vm.vaciar();
+                    Toast.makeText(VentaActivity.this, "Venta registrada · "
+                            + Ajustes.dinero(VentaActivity.this, total, 2), Toast.LENGTH_LONG).show();
+                }
+
+                @Override
+                public void onError(String mensaje) {
+                    Toast.makeText(VentaActivity.this, mensaje, Toast.LENGTH_LONG).show();
+                }
+            });
+        }));
+        dialogo.show();
+    }
+
+    private static double leer(EditText et) {
+        try {
+            return Double.parseDouble(et.getText().toString().trim());
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    /** Descuento en dinero, ya acotado entre 0 y el subtotal y redondeado a centavos. */
+    private static double descuentoEscrito(EditText et, boolean porcentaje, double subtotal) {
+        double v = Math.max(leer(et), 0);
+        double desc = porcentaje ? subtotal * Math.min(v, 100) / 100 : Math.min(v, subtotal);
+        return Math.round(desc * 100) / 100.0;
+    }
+
+    private void estilizarChip(TextView chip, boolean activo) {
+        chip.setBackgroundResource(activo ? R.drawable.bg_filtro_on : R.drawable.bg_filtro_off);
+        chip.setTextColor(getColor(activo ? R.color.stockify_on_primary : R.color.stockify_text_muted));
     }
 
     /** La app es de borde a borde: la barra de cobro sube sobre la barra de gestos y el teclado. */

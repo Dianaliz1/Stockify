@@ -38,7 +38,7 @@ public final class ExportadorCsv {
         for (MovimientoConProducto m : movimientos) {
             boolean entrada = Movimiento.TIPO_ENTRADA.equals(m.tipo);
             sb.append(fecha.format(new Date(m.fecha))).append(',')
-                    .append(entrada ? "Entrada" : "Salida").append(',')
+                    .append(entrada ? "Entrada" : "Venta").append(',')
                     .append(campo(m.nombreProducto)).append(',')
                     .append(entrada ? m.cantidad : -m.cantidad)
                     .append("\r\n");

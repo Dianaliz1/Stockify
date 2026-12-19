@@ -67,7 +67,8 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnAgregarRapido).setOnClickListener(v ->
                 startActivity(new Intent(this, ProductoFormActivity.class)));
         findViewById(R.id.btnEntradaStock).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_ENTRADA));
-        findViewById(R.id.btnSalidaStock).setOnClickListener(v -> abrirMovimiento(Movimiento.TIPO_SALIDA));
+        findViewById(R.id.btnVentas).setOnClickListener(v ->
+                startActivity(new Intent(this, VentaActivity.class)));
         // El avatar abre Ajustes (más adelante será el perfil de la persona)
         findViewById(R.id.btnPerfil).setOnClickListener(v ->
                 startActivity(new Intent(this, AjustesActivity.class)));

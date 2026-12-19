@@ -31,6 +31,7 @@ public class InventarioRepository {
     private final ProductoDao productoDao;
     private final MovimientoDao movimientoDao;
     private final VentaDao ventaDao;
+    private final ProveedorDao proveedorDao;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -40,6 +41,7 @@ public class InventarioRepository {
         productoDao = db.productoDao();
         movimientoDao = db.movimientoDao();
         ventaDao = db.ventaDao();
+        proveedorDao = db.proveedorDao();
     }
 
     // ---------- Lecturas (LiveData: la pantalla se actualiza sola) ----------
@@ -122,6 +124,15 @@ public class InventarioRepository {
 
     /** Registra una entrada o salida y actualiza la cantidad del producto en una sola transacción. */
     public void registrarMovimiento(long productoId, String tipo, int cantidad, Resultado resultado) {
+        registrarMovimiento(productoId, tipo, cantidad, 0, null, resultado);
+    }
+
+    /**
+     * Igual que el anterior; en una entrada puede llevar el costo por unidad (genera un egreso) y el
+     * proveedor. Si el costo es mayor a 0, también queda como precio de compra actual del producto.
+     */
+    public void registrarMovimiento(long productoId, String tipo, int cantidad, double costoUnitario,
+                                    Long proveedorId, Resultado resultado) {
         io.execute(() -> {
             try {
                 db.runInTransaction(() -> {
@@ -137,7 +148,16 @@ public class InventarioRepository {
                         throw new IllegalStateException("Stock insuficiente (disponible: " + p.cantidad + ")");
                     }
                     productoDao.ajustarCantidad(productoId, esSalida ? -cantidad : cantidad);
-                    movimientoDao.insertar(new Movimiento(productoId, tipo, cantidad, System.currentTimeMillis()));
+                    Movimiento m = new Movimiento(productoId, tipo, cantidad, System.currentTimeMillis());
+                    if (!esSalida) {
+                        m.costoUnitario = Math.max(0, costoUnitario);
+                        m.proveedorId = proveedorId;
+                        if (costoUnitario > 0) {
+                            p.costo = costoUnitario;
+                            productoDao.actualizar(p);
+                        }
+                    }
+                    movimientoDao.insertar(m);
                 });
                 main.post(resultado::onExito);
             } catch (RuntimeException e) {
@@ -145,6 +165,49 @@ public class InventarioRepository {
             }
         });
     }
+
+    // ---------- Proveedores ----------
+
+    public LiveData<List<Proveedor>> proveedores() { return proveedorDao.obtenerTodos(); }
+
+    /** Inserta el proveedor si su id es 0; si no, lo actualiza. */
+    public void guardarProveedor(Proveedor proveedor, Resultado resultado) {
+        io.execute(() -> {
+            try {
+                if (proveedor.id == 0) proveedorDao.insertar(proveedor); else proveedorDao.actualizar(proveedor);
+                main.post(resultado::onExito);
+            } catch (RuntimeException e) {
+                main.post(() -> resultado.onError(e.getMessage()));
+            }
+        });
+    }
+
+    /** Las compras ya registradas se conservan, solo pierden el nombre del proveedor. */
+    public void eliminarProveedor(Proveedor proveedor, Resultado resultado) {
+        io.execute(() -> {
+            try {
+                db.runInTransaction(() -> {
+                    movimientoDao.desvincularProveedor(proveedor.id);
+                    proveedorDao.eliminar(proveedor);
+                });
+                main.post(resultado::onExito);
+            } catch (RuntimeException e) {
+                main.post(() -> resultado.onError(e.getMessage()));
+            }
+        });
+    }
+
+    // ---------- Ingresos (ventas) y egresos (compras) ----------
+
+    public LiveData<Double> ingresosDesde(long desde) { return ventaDao.ingresosDesde(desde); }
+
+    public LiveData<Double> gananciaVentasDesde(long desde) { return ventaDao.gananciaDesde(desde); }
+
+    public LiveData<Double> egresosDesde(long desde) { return movimientoDao.egresosDesde(desde); }
+
+    public LiveData<List<VentaResumen>> ventasDesde(long desde) { return ventaDao.ventasDesde(desde); }
+
+    public LiveData<List<Compra>> comprasDesde(long desde) { return movimientoDao.comprasDesde(desde); }
 
     /** Un renglón del carrito del punto de venta. */
     public static class LineaVenta {
@@ -159,10 +222,11 @@ public class InventarioRepository {
 
     /**
      * Cobra una venta en una sola transacción: descuenta el stock, deja una salida en el historial
-     * por cada producto y guarda la venta con los precios y costos de ese momento.
+     * por cada producto y guarda la venta con los precios y costos de ese momento. El descuento (en dinero) se resta del total
+     * y de la ganancia.
      * Si algo falla (por ejemplo, falta stock) no se guarda nada.
      */
-    public void registrarVenta(List<LineaVenta> lineas, Resultado resultado) {
+    public void registrarVenta(List<LineaVenta> lineas, double descuento, Resultado resultado) {
         io.execute(() -> {
             try {
                 db.runInTransaction(() -> {
@@ -186,7 +250,12 @@ public class InventarioRepository {
                         costoTotal += p.costo * l.cantidad;
                         productos.add(p);
                     }
-                    long ventaId = ventaDao.insertar(new Venta(ahora, total, total - costoTotal));
+                    // El descuento nunca puede ser negativo ni mayor que la venta
+                    double desc = Math.round(Math.min(Math.max(descuento, 0), total) * 100) / 100.0;
+                    double cobrado = total - desc;
+                    Venta venta = new Venta(ahora, cobrado, cobrado - costoTotal);
+                    venta.descuento = desc;
+                    long ventaId = ventaDao.insertar(venta);
                     List<VentaItem> items = new java.util.ArrayList<>();
                     for (int i = 0; i < lineas.size(); i++) {
                         LineaVenta l = lineas.get(i);
@@ -230,6 +299,7 @@ public class InventarioRepository {
                     ventaDao.borrarTodas();
                     movimientoDao.borrarTodos();
                     productoDao.borrarTodos();
+                    proveedorDao.borrarTodos();
                 });
                 main.post(resultado::onExito);
             } catch (RuntimeException e) {

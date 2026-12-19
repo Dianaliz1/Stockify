@@ -71,7 +71,7 @@ public class MovimientoAdapter extends ListAdapter<MovimientoConProducto, Movimi
         h.icono.setImageResource(entrada ? R.drawable.ic_arrow_up : R.drawable.ic_arrow_down);
         h.icono.setImageTintList(ColorStateList.valueOf(color));
         h.icono.setBackgroundTintList(ColorStateList.valueOf(fondo));
-        h.titulo.setText(entrada ? "Entrada de productos" : "Salida de productos");
+        h.titulo.setText(entrada ? "Entrada de productos" : "Venta de productos");
         h.subtitulo.setText(mostrarFecha
                 ? m.nombreProducto + " · " + FORMATO_FECHA.format(new Date(m.fecha))
                 : m.nombreProducto);

@@ -44,6 +44,8 @@ public class ReportesActivity extends AppCompatActivity {
         vm.getValorInventario().observe(this, valor -> tvValor.setText(dinero(valor)));
 
         tvEntradas = findViewById(R.id.tvEntradasMes);
+        findViewById(R.id.btnFinanzas).setOnClickListener(v ->
+                startActivity(new android.content.Intent(this, FinanzasActivity.class)));
         tvSalidas = findViewById(R.id.tvSalidasMes);
         tvBalance = findViewById(R.id.tvBalanceMes);
         barraEntradas = findViewById(R.id.barraMesEntradas);
@@ -115,7 +117,7 @@ public class ReportesActivity extends AppCompatActivity {
 
         for (int i = 0; i < lista.size(); i++) {
             ProductoMovido p = lista.get(i);
-            String detalle = "Entradas +" + p.entradas + " · Salidas -" + p.salidas;
+            String detalle = "Entradas +" + p.entradas + " · Ventas -" + p.salidas;
             agregarFila(contenedor, p.nombre, detalle, p.total + " u.",
                     maximo > 0 ? (float) p.total / maximo : 0f, R.color.stockify_accent, i > 0);
         }
