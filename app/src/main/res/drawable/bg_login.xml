@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo del login: color de la pantalla con dos resplandores suaves (turquesa arriba a la izquierda, petróleo a la derecha) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/stockify_background"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.15"
+                android:centerY="0.12"
+                android:gradientRadius="75%p"
+                android:startColor="#5542B8A5"
+                android:endColor="#0042B8A5"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="1.0"
+                android:centerY="0.22"
+                android:gradientRadius="55%p"
+                android:startColor="#442C6975"
+                android:endColor="#002C6975"/>
+        </shape>
+    </item>
+</layer-list>

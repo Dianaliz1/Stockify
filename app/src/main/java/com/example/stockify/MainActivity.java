@@ -3,10 +3,14 @@ package com.example.stockify;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
+
+import com.bumptech.glide.Glide;
+import com.google.firebase.auth.FirebaseUser;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -28,6 +32,22 @@ public class MainActivity extends AppCompatActivity {
         if (tvValor != null) mostrarValor();
     }
 
+    /** Saludo con el primer nombre y foto de la cuenta; sin cuenta queda el saludo genérico y la "S". */
+    private void mostrarUsuario(FirebaseUser u) {
+        if (u == null) return;
+        ((TextView) findViewById(R.id.tvSaludo)).setText("Hola, " + SesionHelper.primerNombre(u));
+        ImageView img = findViewById(R.id.imgPerfil);
+        TextView inicial = findViewById(R.id.tvInicialPerfil);
+        if (u.getPhotoUrl() != null) {
+            img.setVisibility(View.VISIBLE);
+            Glide.with(this).load(u.getPhotoUrl()).circleCrop().into(img);
+            inicial.setText("");
+        } else {
+            img.setVisibility(View.GONE);
+            inicial.setText(SesionHelper.inicial(u));
+        }
+    }
+
     private void mostrarValor() {
         tvValor.setText(Ajustes.dinero(this, ultimoValor, 0));
     }
@@ -35,7 +55,16 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Con Firebase configurado, sin sesión se vuelve al login.
+        if (SesionHelper.disponible(this) && SesionHelper.usuario(this) == null) {
+            Intent i = new Intent(this, LoginActivity.class);
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(i);
+            finish();
+            return;
+        }
         setContentView(R.layout.activity_main);
+        mostrarUsuario(SesionHelper.usuario(this));
 
         NavegacionHelper.configurar(this, R.id.navInicio);
 

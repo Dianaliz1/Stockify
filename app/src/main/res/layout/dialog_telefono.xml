@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="22dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Entrar con tu teléfono"
+        android:textColor="@color/stockify_text"
+        android:textSize="20sp"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:id="@+id/tvAyudaTelefono"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Te mandamos un código por SMS."
+        android:textColor="@color/stockify_text_muted"
+        android:textSize="14sp"/>
+
+    <EditText
+        android:id="@+id/etTelefono"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="16dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:background="@drawable/bg_input_login"
+        android:hint="+52 55 1234 5678"
+        android:textColorHint="@color/stockify_text_muted"
+        android:textColor="@color/stockify_text"
+        android:textSize="15sp"
+        android:singleLine="true"
+        android:inputType="phone"
+        android:autofillHints="@null"/>
+    <TextView
+        android:id="@+id/btnEnviarCodigo"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:text="Enviar código"
+        android:textColor="@color/stockify_on_accent"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        android:background="@drawable/bg_pill_login_accent"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <LinearLayout
+        android:id="@+id/layoutCodigo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/etCodigo"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="16dp"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:background="@drawable/bg_input_login"
+            android:hint="Código de 6 dígitos"
+            android:textColorHint="@color/stockify_text_muted"
+            android:textColor="@color/stockify_text"
+            android:textSize="15sp"
+            android:singleLine="true"
+            android:maxLength="6"
+            android:inputType="number"
+            android:autofillHints="@null"/>
+        <TextView
+            android:id="@+id/btnVerificar"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Verificar y entrar"
+            android:textColor="@color/stockify_on_accent"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_pill_login_accent"
+            android:clickable="true"
+            android:focusable="true"/>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvEstadoTelefono"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:textSize="13sp"
+        android:visibility="gone"/>
+
+    <TextView
+        android:id="@+id/btnCancelarTelefono"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:text="Cancelar"
+        android:textColor="@color/stockify_text_muted"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:clickable="true"
+        android:focusable="true"/>
+</LinearLayout>

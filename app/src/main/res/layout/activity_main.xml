@@ -60,6 +60,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:id="@+id/tvSaludo"
                                 android:text="Hola, bienvenido"
                                 android:textColor="@color/stockify_text_muted"
                                 android:textSize="13sp"/>
@@ -73,19 +74,34 @@
                                 android:textStyle="bold"/>
                         </LinearLayout>
 
-                        <TextView
+                        <FrameLayout
                             android:id="@+id/btnPerfil"
-                            android:contentDescription="Ajustes"
-                            android:clickable="true"
-                            android:focusable="true"
                             android:layout_width="44dp"
                             android:layout_height="44dp"
-                            android:gravity="center"
-                            android:text="S"
-                            android:textColor="@color/stockify_accent_dark"
-                            android:textStyle="bold"
-                            android:textSize="17sp"
-                            android:background="@drawable/bg_avatar"/>
+                            android:contentDescription="Ajustes"
+                            android:clickable="true"
+                            android:focusable="true">
+
+                            <ImageView
+                                android:id="@+id/imgPerfil"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_margin="3dp"
+                                android:scaleType="centerCrop"
+                                android:visibility="gone"
+                                android:contentDescription="@null"/>
+
+                            <TextView
+                                android:id="@+id/tvInicialPerfil"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:text="S"
+                                android:textColor="@color/stockify_accent_dark"
+                                android:textStyle="bold"
+                                android:textSize="17sp"
+                                android:background="@drawable/bg_avatar"/>
+                        </FrameLayout>
                     </LinearLayout>
 
                     <!-- Tarjeta aparte con el monto y la gráfica -->

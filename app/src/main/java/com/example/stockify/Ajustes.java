@@ -56,6 +56,15 @@ public final class Ajustes {
         return c.getApplicationContext().getSharedPreferences(ARCHIVO, Context.MODE_PRIVATE);
     }
 
+    /** Nombre de la tienda o negocio que se captura al crear la cuenta (queda en este teléfono). */
+    public static String negocio(Context c) {
+        return prefs(c).getString("negocio", "");
+    }
+
+    public static void setNegocio(Context c, String nombre) {
+        prefs(c).edit().putString("negocio", nombre == null ? "" : nombre.trim()).apply();
+    }
+
     public static String moneda(Context c) {
         return prefs(c).getString(CLAVE_MONEDA, SIMBOLOS[0]);
     }

@@ -1,8 +1,11 @@
 package com.example.stockify;
 
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -11,7 +14,12 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.bumptech.glide.Glide;
 import com.example.stockify.data.InventarioRepository;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
@@ -51,7 +59,47 @@ public class AjustesActivity extends AppCompatActivity {
         findViewById(R.id.rowExportarMovimientos).setOnClickListener(v -> exportar(true));
         findViewById(R.id.rowBorrarTodo).setOnClickListener(v -> confirmarBorrarTodo());
 
+        mostrarCuenta();
+
         ((TextView) findViewById(R.id.tvVersion)).setText("Stockify · versión " + version());
+    }
+
+    /** Nombre, correo o teléfono y foto de la cuenta; "Cerrar sesión" vuelve al login. */
+    private void mostrarCuenta() {
+        FirebaseUser u = SesionHelper.usuario(this);
+        if (u == null) return; // sin cuenta (Firebase sin configurar): la sección queda oculta
+        findViewById(R.id.seccionCuenta).setVisibility(View.VISIBLE);
+        ((TextView) findViewById(R.id.tvCuentaNombre)).setText(SesionHelper.nombreMostrar(u));
+        String detalle = u.getEmail() != null ? u.getEmail()
+                : u.getPhoneNumber() != null ? u.getPhoneNumber() : "";
+        String negocio = Ajustes.negocio(this);
+        if (!negocio.isEmpty()) detalle = detalle.isEmpty() ? negocio : negocio + " · " + detalle;
+        ((TextView) findViewById(R.id.tvCuentaDetalle)).setText(detalle);
+        TextView inicial = findViewById(R.id.tvCuentaInicial);
+        inicial.setText(SesionHelper.inicial(u));
+        if (u.getPhotoUrl() != null) {
+            ImageView img = findViewById(R.id.imgCuenta);
+            img.setVisibility(View.VISIBLE);
+            Glide.with(this).load(u.getPhotoUrl()).circleCrop().into(img);
+        }
+        findViewById(R.id.rowCerrarSesion).setOnClickListener(v -> new AlertDialog.Builder(this)
+                .setTitle("¿Cerrar sesión?")
+                .setMessage("Tu inventario se queda guardado en este teléfono.")
+                .setPositiveButton("Cerrar sesión", (d, w) -> cerrarSesion())
+                .setNegativeButton("Cancelar", null)
+                .show());
+    }
+
+    private void cerrarSesion() {
+        FirebaseAuth.getInstance().signOut();
+        // También sale de la cuenta de Google para que pregunte cuál usar la próxima vez
+        GoogleSignIn.getClient(this, new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).build())
+                .signOut()
+                .addOnCompleteListener(t -> {
+                    Intent i = new Intent(this, LoginActivity.class);
+                    i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(i);
+                });
     }
 
     private void elegirMoneda() {
