@@ -68,7 +68,10 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
+                                android:id="@+id/tvNegocio"
                                 android:text="Stockify"
+                                android:maxLines="1"
+                                android:ellipsize="end"
                                 android:textColor="@color/stockify_text"
                                 android:textSize="26sp"
                                 android:textStyle="bold"/>

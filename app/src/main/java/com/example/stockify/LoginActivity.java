@@ -143,6 +143,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void irAMain() {
+        SesionHelper.reclamarDatosAnteriores(this);
         Intent i = new Intent(this, MainActivity.class);
         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(i);

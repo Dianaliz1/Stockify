@@ -94,11 +94,13 @@ public class RegistroActivity extends AppCompatActivity {
                 .addOnFailureListener(e -> mostrar(e.getMessage(), true));
     }
 
-    /** Guarda el nombre en el perfil y el negocio en el teléfono, y entra a la app. */
+    /** Guarda el nombre en el perfil y el negocio en el teléfono, y sigue con la foto de perfil. */
     private void terminar(FirebaseUser usuario, String nombreCompleto, String negocio) {
         Ajustes.setNegocio(this, negocio);
         Runnable entrar = () -> {
-            Intent i = new Intent(this, MainActivity.class);
+            // Siguiente paso: la foto de perfil (de ahí pasa al inicio)
+            Intent i = new Intent(this, FotoPerfilActivity.class);
+            i.putExtra(FotoPerfilActivity.EXTRA_ONBOARDING, true);
             i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(i);
             finish();

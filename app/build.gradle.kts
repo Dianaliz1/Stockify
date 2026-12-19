@@ -60,6 +60,9 @@ dependencies {
     implementation("androidx.recyclerview:recyclerview:1.3.2")
     implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
     implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
     implementation("com.google.android.gms:play-services-auth:21.2.0")
     implementation("com.github.bumptech.glide:glide:4.16.0")
+    // Escáner de códigos de barras con la cámara (lo pone Google Play services; no pide permiso de cámara)
+    implementation("com.google.android.gms:play-services-code-scanner:16.1.0")
 }

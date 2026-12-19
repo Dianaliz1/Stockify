@@ -56,13 +56,20 @@ public final class Ajustes {
         return c.getApplicationContext().getSharedPreferences(ARCHIVO, Context.MODE_PRIVATE);
     }
 
+    /** Cada cuenta guarda su propio negocio; sin cuenta se usa la clave general. */
+    private static String claveNegocio(Context c) {
+        String uid = SesionHelper.uid(c);
+        return uid == null ? "negocio" : "negocio_" + uid;
+    }
+
     /** Nombre de la tienda o negocio que se captura al crear la cuenta (queda en este teléfono). */
     public static String negocio(Context c) {
-        return prefs(c).getString("negocio", "");
+        return prefs(c).getString(claveNegocio(c), "");
     }
 
     public static void setNegocio(Context c, String nombre) {
-        prefs(c).edit().putString("negocio", nombre == null ? "" : nombre.trim()).apply();
+        prefs(c).edit().putString(claveNegocio(c), nombre == null ? "" : nombre.trim()).apply();
+        NubeSync.programar(c); // el negocio también se respalda en la nube
     }
 
     public static String moneda(Context c) {

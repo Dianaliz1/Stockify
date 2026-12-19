@@ -79,6 +79,14 @@ public class InventarioRepository {
         return movimientoDao.buscar(tipo, texto);
     }
 
+    /** Busca un producto por su código de barras; entrega null si no hay ninguno. */
+    public void cargarPorCodigo(String codigo, Lectura<Producto> lectura) {
+        io.execute(() -> {
+            Producto p = productoDao.obtenerPorCodigo(codigo);
+            main.post(() -> lectura.onResultado(p));
+        });
+    }
+
     /** Carga un producto una sola vez (por ejemplo, para editarlo). Devuelve null si no existe. */
     public void cargarProducto(long id, Lectura<Producto> lectura) {
         io.execute(() -> {

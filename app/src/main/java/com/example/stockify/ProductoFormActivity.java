@@ -20,12 +20,14 @@ import java.util.Locale;
 public class ProductoFormActivity extends AppCompatActivity {
 
     public static final String EXTRA_PRODUCTO_ID = "producto_id";
+    /** Código de barras con el que se abre un producto nuevo (viene del escáner de la venta). */
+    public static final String EXTRA_CODIGO = "codigo";
 
     private InventarioRepository repo;
     private Producto actual;          // null cuando es un producto nuevo
     private boolean editando;
 
-    private EditText etNombre, etCategoria, etCantidad, etStockMinimo, etPrecio, etCosto;
+    private EditText etCodigo, etNombre, etCategoria, etCantidad, etStockMinimo, etPrecio, etCosto;
 
     private final InventarioRepository.Resultado alTerminar = new InventarioRepository.Resultado() {
         @Override
@@ -46,7 +48,9 @@ public class ProductoFormActivity extends AppCompatActivity {
 
         repo = new InventarioRepository(getApplication());
 
+        etCodigo = findViewById(R.id.etCodigo);
         etNombre = findViewById(R.id.etNombre);
+        findViewById(R.id.btnEscanear).setOnClickListener(v -> EscanerHelper.escanear(this, this::codigoLeido));
         etCategoria = findViewById(R.id.etCategoria);
         etCantidad = findViewById(R.id.etCantidad);
         etStockMinimo = findViewById(R.id.etStockMinimo);
@@ -101,6 +105,7 @@ public class ProductoFormActivity extends AppCompatActivity {
                     return;
                 }
                 actual = p;
+                etCodigo.setText(p.codigo);
                 etNombre.setText(p.nombre);
                 etCategoria.setText(p.categoria);
                 etCantidad.setText(String.valueOf(p.cantidad));
@@ -110,6 +115,11 @@ public class ProductoFormActivity extends AppCompatActivity {
             });
         } else {
             etCantidad.setText("0");
+            String codigo = getIntent().getStringExtra(EXTRA_CODIGO);
+            if (codigo != null) {
+                etCodigo.setText(codigo);
+                etNombre.requestFocus();
+            }
         }
     }
 
@@ -143,8 +153,48 @@ public class ProductoFormActivity extends AppCompatActivity {
         startActivity(i);
     }
 
+    /** Pone el código leído; si ya es de otro producto, ofrece abrir ese en lugar de duplicarlo. */
+    private void codigoLeido(String codigo) {
+        etCodigo.setText(codigo);
+        repo.cargarPorCodigo(codigo, p -> {
+            if (p != null && (actual == null || p.id != actual.id)) {
+                new AlertDialog.Builder(this)
+                        .setTitle("Ese código ya existe")
+                        .setMessage("Es el código de \"" + p.nombre + "\". ¿Quieres abrir ese producto?")
+                        .setPositiveButton("Abrir", (d, w) -> {
+                            Intent i = new Intent(this, ProductoFormActivity.class);
+                            i.putExtra(EXTRA_PRODUCTO_ID, p.id);
+                            startActivity(i);
+                            finish();
+                        })
+                        .setNegativeButton("Cancelar", (d, w) -> etCodigo.setText(actual == null || actual.codigo == null ? "" : actual.codigo))
+                        .show();
+            } else {
+                Toast.makeText(this, "Código leído", Toast.LENGTH_SHORT).show();
+                etNombre.requestFocus();
+            }
+        });
+    }
+
     private void guardar() {
         if (editando && actual == null) return; // todavía cargando
+        String codigo = etCodigo.getText().toString().trim();
+        if (codigo.isEmpty()) {
+            guardarConCodigo(null);
+            return;
+        }
+        // No se permiten dos productos con el mismo código
+        repo.cargarPorCodigo(codigo, p -> {
+            if (p != null && (actual == null || p.id != actual.id)) {
+                etCodigo.setError("Ya lo usa \"" + p.nombre + "\"");
+                etCodigo.requestFocus();
+            } else {
+                guardarConCodigo(codigo);
+            }
+        });
+    }
+
+    private void guardarConCodigo(String codigo) {
 
         String nombre = etNombre.getText().toString().trim();
         if (nombre.isEmpty()) {
@@ -163,10 +213,12 @@ public class ProductoFormActivity extends AppCompatActivity {
             actual.stockMinimo = stockMinimo;
             actual.precio = precio;
             actual.costo = costo;
+            actual.codigo = codigo;
             repo.actualizarProducto(actual, alTerminar);
         } else {
             Producto nuevo = new Producto(nombre, categoria, leerEntero(etCantidad), stockMinimo, precio);
             nuevo.costo = costo;
+            nuevo.codigo = codigo;
             repo.agregarProducto(nuevo, alTerminar);
         }
     }

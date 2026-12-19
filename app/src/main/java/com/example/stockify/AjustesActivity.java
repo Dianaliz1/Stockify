@@ -14,7 +14,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.bumptech.glide.Glide;
 import com.example.stockify.data.InventarioRepository;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
@@ -65,6 +64,12 @@ public class AjustesActivity extends AppCompatActivity {
     }
 
     /** Nombre, correo o teléfono y foto de la cuenta; "Cerrar sesión" vuelve al login. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (SesionHelper.usuario(this) != null) mostrarCuenta(); // por si cambió la foto
+    }
+
     private void mostrarCuenta() {
         FirebaseUser u = SesionHelper.usuario(this);
         if (u == null) return; // sin cuenta (Firebase sin configurar): la sección queda oculta
@@ -77,11 +82,18 @@ public class AjustesActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.tvCuentaDetalle)).setText(detalle);
         TextView inicial = findViewById(R.id.tvCuentaInicial);
         inicial.setText(SesionHelper.inicial(u));
-        if (u.getPhotoUrl() != null) {
-            ImageView img = findViewById(R.id.imgCuenta);
-            img.setVisibility(View.VISIBLE);
-            Glide.with(this).load(u.getPhotoUrl()).circleCrop().into(img);
-        }
+        ImageView img = findViewById(R.id.imgCuenta);
+        img.setVisibility(SesionHelper.cargarFoto(this, img, u) ? View.VISIBLE : View.GONE);
+        // Tocar la foto abre la pantalla para cambiarla
+        findViewById(R.id.frameFotoCuenta).setOnClickListener(v ->
+                startActivity(new Intent(this, FotoPerfilActivity.class)));
+        TextView tvNube = findViewById(R.id.tvNubeEstado);
+        tvNube.setText(NubeSync.estado(this));
+        findViewById(R.id.rowNube).setOnClickListener(v -> {
+            tvNube.setText("Respaldando…");
+            NubeSync.subirAhora(this, () -> tvNube.setText(NubeSync.estado(this)));
+            tvNube.postDelayed(() -> tvNube.setText(NubeSync.estado(this)), 17000); // si quedó en espera
+        });
         findViewById(R.id.rowCerrarSesion).setOnClickListener(v -> new AlertDialog.Builder(this)
                 .setTitle("¿Cerrar sesión?")
                 .setMessage("Tu inventario se queda guardado en este teléfono.")

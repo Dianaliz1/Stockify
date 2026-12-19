@@ -31,6 +31,10 @@ public interface ProductoDao {
             + "ORDER BY nombre")
     LiveData<List<Producto>> buscar(String texto, int soloBajo);
 
+    /** Producto con ese código de barras, o null. Llamar fuera del hilo principal. */
+    @Query("SELECT * FROM productos WHERE codigo = :codigo LIMIT 1")
+    Producto obtenerPorCodigo(String codigo);
+
     @Query("SELECT * FROM productos WHERE id = :id")
     Producto obtenerPorId(long id);
 

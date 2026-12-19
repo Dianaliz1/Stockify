@@ -1,5 +1,6 @@
 package com.example.stockify;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -26,6 +27,7 @@ public class VentaActivity extends AppCompatActivity {
     public static final String EXTRA_BUSCAR = "buscar";
 
     private VentaViewModel vm;
+    private InventarioRepository repo;
     private TextView tvArticulos, tvTotal;
 
     @Override
@@ -87,6 +89,34 @@ public class VentaActivity extends AppCompatActivity {
         if (inicial != null) etBuscar.setText(inicial);
 
         findViewById(R.id.btnCobrar).setOnClickListener(v -> confirmarCobro());
+        repo = new InventarioRepository(getApplication());
+        findViewById(R.id.btnEscanearVenta).setOnClickListener(v -> EscanerHelper.escanear(this, this::codigoLeido));
+    }
+
+    /** Producto escaneado: se agrega a la venta; si el código no existe, se ofrece crearlo. */
+    private void codigoLeido(String codigo) {
+        repo.cargarPorCodigo(codigo, p -> {
+            if (p == null) {
+                new AlertDialog.Builder(this)
+                        .setTitle("Código no registrado")
+                        .setMessage("No hay ningún producto con el código " + codigo + ". ¿Quieres crearlo?")
+                        .setPositiveButton("Crear producto", (d, w) -> {
+                            Intent i = new Intent(this, ProductoFormActivity.class);
+                            i.putExtra(ProductoFormActivity.EXTRA_CODIGO, codigo);
+                            startActivity(i);
+                        })
+                        .setNegativeButton("Cancelar", null)
+                        .show();
+                return;
+            }
+            if (p.cantidad <= 0) {
+                Toast.makeText(this, p.nombre + " no tiene stock", Toast.LENGTH_LONG).show();
+                return;
+            }
+            ((EditText) findViewById(R.id.etBuscar)).setText(""); // que se vea en la lista
+            vm.sumar(p);
+            Toast.makeText(this, p.nombre + " agregado", Toast.LENGTH_SHORT).show();
+        });
     }
 
     private void mostrarResumen() {

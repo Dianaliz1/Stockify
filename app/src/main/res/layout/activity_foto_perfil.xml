@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_login"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingTop="12dp"
+        android:paddingBottom="28dp">
+
+        <ImageView
+            android:id="@+id/btnVolverFoto"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_gravity="start"
+            android:layout_marginStart="14dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_back"
+            android:tint="@color/stockify_text"
+            android:contentDescription="Volver"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:id="@+id/tvTituloFoto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:text="Pon tu foto de perfil"
+            android:textColor="@color/stockify_text"
+            android:textSize="26sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:gravity="center"
+            android:text="Así te verás en el inicio. Puedes cambiarla cuando quieras desde Ajustes."
+            android:textColor="@color/stockify_text_muted"
+            android:textSize="15sp"/>
+
+        <FrameLayout
+            android:id="@+id/frameFoto"
+            android:layout_width="180dp"
+            android:layout_height="180dp"
+            android:layout_marginTop="36dp"
+            android:contentDescription="Elegir foto"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:id="@+id/tvInicialFoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:textColor="@color/stockify_accent_dark"
+                android:textSize="64sp"
+                android:textStyle="bold"
+                android:background="@drawable/bg_avatar"/>
+
+            <ImageView
+                android:id="@+id/imgFoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_margin="4dp"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                android:contentDescription="@null"/>
+        </FrameLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+
+        <TextView
+            android:id="@+id/btnPrincipalFoto"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="32dp"
+            android:gravity="center"
+            android:textColor="@color/stockify_on_accent"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_pill_login_accent"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:id="@+id/btnSecundarioFoto"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:textColor="@color/stockify_secondary_text"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true"/>
+    </LinearLayout>
+</ScrollView>

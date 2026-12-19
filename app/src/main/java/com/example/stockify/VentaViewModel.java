@@ -61,6 +61,7 @@ public class VentaViewModel extends AndroidViewModel {
     }
 
     public void sumar(Producto p) {
+        conocidos.put(p.id, p); // puede venir del escáner aunque la búsqueda lo oculte
         Map<Long, Integer> actual = new HashMap<>(carrito.getValue());
         int n = actual.containsKey(p.id) ? actual.get(p.id) : 0;
         if (n >= p.cantidad) return;

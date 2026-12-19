@@ -48,18 +48,22 @@
             android:textSize="13sp"/>
     </LinearLayout>
 
-    <!-- Buscador -->
-    <EditText
-        android:id="@+id/etBuscar"
+    <!-- Buscador con botón para escanear -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="52dp"
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
         android:layout_marginTop="-26dp"
+        android:elevation="6dp">
+
+    <EditText
+        android:id="@+id/etBuscar"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
         android:paddingStart="16dp"
-        android:paddingEnd="16dp"
+        android:paddingEnd="60dp"
         android:background="@drawable/bg_card"
-        android:elevation="6dp"
         android:hint="Buscar producto para vender"
         android:textColorHint="@color/stockify_text_muted"
         android:textColor="@color/stockify_text"
@@ -71,6 +75,21 @@
         android:drawableTint="@color/stockify_text_muted"
         android:drawablePadding="10dp"
         android:autofillHints="@null"/>
+
+    <ImageView
+        android:id="@+id/btnEscanearVenta"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center_vertical|end"
+        android:layout_marginEnd="6dp"
+        android:padding="9dp"
+        android:src="@drawable/ic_scan"
+        android:tint="@color/stockify_on_accent"
+        android:background="@drawable/bg_pill_login_accent"
+        android:contentDescription="Escanear código de barras"
+        android:clickable="true"
+        android:focusable="true"/>
+    </FrameLayout>
 
     <FrameLayout
         android:layout_width="match_parent"

@@ -9,7 +9,6 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.bumptech.glide.Glide;
 import com.google.firebase.auth.FirebaseUser;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -28,6 +27,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        mostrarUsuario(SesionHelper.usuario(this)); // la foto pudo cambiar en Ajustes
+        mostrarNegocio();
         // La moneda pudo cambiar en Ajustes mientras esta pantalla seguía abierta.
         if (tvValor != null) mostrarValor();
     }
@@ -38,14 +39,21 @@ public class MainActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.tvSaludo)).setText("Hola, " + SesionHelper.primerNombre(u));
         ImageView img = findViewById(R.id.imgPerfil);
         TextView inicial = findViewById(R.id.tvInicialPerfil);
-        if (u.getPhotoUrl() != null) {
+        if (SesionHelper.cargarFoto(this, img, u)) {
             img.setVisibility(View.VISIBLE);
-            Glide.with(this).load(u.getPhotoUrl()).circleCrop().into(img);
             inicial.setText("");
         } else {
             img.setVisibility(View.GONE);
             inicial.setText(SesionHelper.inicial(u));
         }
+    }
+
+    /** El título del inicio es el nombre del negocio; sin negocio guardado queda "Stockify". */
+    private void mostrarNegocio() {
+        TextView t = findViewById(R.id.tvNegocio);
+        if (t == null) return;
+        String negocio = Ajustes.negocio(this);
+        t.setText(negocio.isEmpty() ? "Stockify" : negocio);
     }
 
     private void mostrarValor() {
@@ -65,6 +73,15 @@ public class MainActivity extends AppCompatActivity {
         }
         setContentView(R.layout.activity_main);
         mostrarUsuario(SesionHelper.usuario(this));
+        // En un teléfono sin datos de esta cuenta, baja el respaldo de la nube (y luego empieza a respaldar).
+        if (SesionHelper.usuario(this) != null) {
+            NubeSync.restaurarSiVacio(this, restaurado -> {
+                if (restaurado) {
+                    mostrarNegocio();
+                    mostrarUsuario(SesionHelper.usuario(this));
+                }
+            });
+        }
 
         NavegacionHelper.configurar(this, R.id.navInicio);
 

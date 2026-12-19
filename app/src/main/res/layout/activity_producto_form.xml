@@ -58,6 +58,52 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="6dp"
+                android:text="Código de barras"
+                android:textColor="@color/stockify_text"
+                android:textSize="13sp"
+                android:textStyle="bold"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/etCodigo"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_weight="1"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:background="@drawable/bg_input"
+                    android:hint="Escanéalo o escríbelo"
+                    android:textColorHint="@color/stockify_text_muted"
+                    android:textColor="@color/stockify_text"
+                    android:textSize="15sp"
+                    android:singleLine="true"
+                    android:inputType="text"
+                    android:autofillHints="@null"/>
+
+                <ImageView
+                    android:id="@+id/btnEscanear"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="10dp"
+                    android:padding="14dp"
+                    android:src="@drawable/ic_scan"
+                    android:tint="@color/stockify_on_accent"
+                    android:background="@drawable/bg_pill_login_accent"
+                    android:contentDescription="Escanear código de barras"
+                    android:clickable="true"
+                    android:focusable="true"/>
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="6dp"
                 android:text="Nombre"
                 android:textColor="@color/stockify_text"
                 android:textSize="13sp"

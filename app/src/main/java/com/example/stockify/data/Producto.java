@@ -28,6 +28,9 @@ public class Producto {
     @ColumnInfo(defaultValue = "0")
     public double costo;
 
+    /** Código de barras del producto (opcional); sirve para encontrarlo al escanear. */
+    public String codigo;
+
     public Producto(@NonNull String nombre, String categoria, int cantidad, int stockMinimo, double precio) {
         this.nombre = nombre;
         this.categoria = categoria;

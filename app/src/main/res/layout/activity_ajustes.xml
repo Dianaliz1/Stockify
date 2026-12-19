@@ -86,8 +86,12 @@
                         android:paddingBottom="10dp">
 
                         <FrameLayout
+                            android:id="@+id/frameFotoCuenta"
                             android:layout_width="40dp"
-                            android:layout_height="40dp">
+                            android:layout_height="40dp"
+                            android:contentDescription="Cambiar foto de perfil"
+                            android:clickable="true"
+                            android:focusable="true">
 
                             <TextView
                                 android:id="@+id/tvCuentaInicial"
@@ -134,6 +138,61 @@
                                 android:textSize="12sp"
                                 android:maxLines="1"
                                 android:ellipsize="end"/>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="68dp"
+                        android:background="@color/stockify_border"/>
+
+                    <LinearLayout
+                        android:id="@+id/rowNube"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="64dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="14dp"
+                        android:paddingTop="10dp"
+                        android:paddingBottom="10dp"
+                        android:background="?android:attr/selectableItemBackground"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <ImageView
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_download"
+                            android:tint="@color/stockify_secondary_text"
+                            android:background="@drawable/bg_tile"
+                            android:backgroundTint="@color/stockify_primary_soft"
+                            android:contentDescription="@null"/>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="12dp"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Respaldo en la nube"
+                                android:textColor="@color/stockify_text"
+                                android:textSize="15sp"
+                                android:textStyle="bold"/>
+
+                            <TextView
+                                android:id="@+id/tvNubeEstado"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/stockify_text_muted"
+                                android:textSize="12sp"/>
                         </LinearLayout>
                     </LinearLayout>
 
